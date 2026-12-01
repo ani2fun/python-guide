@@ -66,6 +66,40 @@ The full archive is the tag `archive/prepare-gate` in the java-guide repo.
    - Remove `order` from `book.json` (on both branches).
    - Fix the local `CLAUDE.md` Part C: runnable fences, the 3.13 target, and `#` sentinels.
 
+### 3a. Session 0 — done 2026-12-01
+
+Delivered: `_tooling/{prove,prepare_lint,ledger,link_sources}.py`, `_prepare/RUNBOOK.md`,
+`_prepare/coverage-map.md`, `_prepare/revision-ledger.md`, and `book.json` without `order`.
+The proof conventions decided for Python are in RUNBOOK §4. In short: a traceback block may be
+whole or trimmed, but it must end with the exception line.
+
+**Baseline** (`python3 _tooling/prove.py | tail -1`, Python 3.13.11, 2026-12-01, about 24 s):
+
+```
+434 fences: proved 248  run-fail 81  no-output-block 61  legacy-label 26  unclassified 16  mismatch 1  no-output 1
+```
+
+- `run-fail 81`: crash-by-design demos. The traceback sits in a second, unlabelled block, or the
+  label does not say the fence raises. Merge and relabel them in each chapter pass.
+- `no-output-block 61`: runnable fences with no Output block at all.
+- `legacy-label 26`: the fence proves, but under an old label spelling.
+- `unclassified 16`: plain fences with no sentinel and no stdin label.
+
+Deviations from this plan, found in session 0:
+
+- **434 fences, not 406.** §1's count missed fences whose meta carries more than `run`. Use 434.
+- **The syllabi moved on.** PCEP-30-02 and PCAP-31-03 are superseded by **PCEP-30-03** and
+  **PCAP-31-04** (blueprint 1.5, revised 2026-11-02). The coverage map uses both, because PCEP covers
+  the early chapters and PCAP the later ones.
+- **4 lessons write `### Gotcha checklist`, not `##`**: `03-working-with-data/01-sequences`,
+  `03-working-with-data/02-dictionaries-and-sets`, `04-how-python-works/01-the-object-model` and
+  `04-how-python-works/03-functions-in-depth`. Every lesson has one. Promote the heading in those
+  chapter passes, so `study/books.json` and `prepare_lint.py` find it.
+- **The local charter is `AGENTS.md`**, not `CLAUDE.md` (python-guide has no `CLAUDE.md`). Its Part C
+  was rewritten for Python in session 0. It is git-ignored, so a cloud session has only the RUNBOOK.
+- The sandbox API needs a signed-in session ("Sign in to run code"). The traceback path `/w/main.py`
+  was taken from synapse's recipe source, not from a fresh Run. Confirm both in session 7.
+
 ## 4. The chain, per lesson (as java-guide `RUNBOOK.md` §3)
 
 Scaffold the record, then work through: audience, objectives, gaps (four lenses plus coverage-map rows), plan, and draft as surgery. The draft adds:
