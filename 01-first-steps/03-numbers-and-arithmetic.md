@@ -63,7 +63,7 @@ print(7 / 3)
 2.3333333333333335
 ```
 
-**Analysis.** The first three are unsurprising: `10`, `4`, `21`, all whole numbers. The fourth, `7 / 3`, is `2.3333333333333335` — a decimal. Division produced a `float` even though we divided two `int`s, and the long tail of digits is a preview of §5.
+**Analysis.** The first three are unsurprising: `10`, `4`, `21`, all whole numbers. The fourth, `7 / 3`, is `2.3333333333333335` — a decimal. Division produced a `float` even though we divided two `int`s, and the long tail of digits is a preview of Section 5.
 
 **Intuition.**
 *Mechanism.* `/` is **true division**: it always produces a `float`, because the mathematically correct answer to "a divided by b" is generally not a whole number, and Python picks the type that can represent fractions.

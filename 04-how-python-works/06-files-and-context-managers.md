@@ -227,7 +227,7 @@ ValueError: boom
 
 <div style="border-left:4px solid #195045;background:rgba(25,80,69,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-💡 **Earned rule.** Return falsy from `__exit__` (the default) so cleanup runs *and* errors still surface — suppressing exceptions is rarely right and hides bugs (the §2 lesson of [Errors & Exceptions](/synapse/programming-languages/python/how-python-works/errors-and-exceptions) again). Only return `True` when suppression is the deliberate point (like `contextlib.suppress`). The cost of accidentally returning `True` is a silently swallowed error — the context-manager version of a too-broad `except`.
+💡 **Earned rule.** Return falsy from `__exit__` (the default) so cleanup runs *and* errors still surface — suppressing exceptions is rarely right and hides bugs (the Section 2 lesson of [Errors & Exceptions](/synapse/programming-languages/python/how-python-works/errors-and-exceptions) again). Only return `True` when suppression is the deliberate point (like `contextlib.suppress`). The cost of accidentally returning `True` is a silently swallowed error — the context-manager version of a too-broad `except`.
 
 </div>
 

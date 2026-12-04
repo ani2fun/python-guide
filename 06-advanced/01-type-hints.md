@@ -67,7 +67,7 @@ Hi Ada! Hi Ada!
 **Analysis.** `name: str`, `times: int = 1`, and `-> str` declare the expected types; `age: int = 30` annotates a variable. The function ran exactly as an un-annotated one would — the hints added information for *readers and tools* without changing behaviour. They're documentation that lives in the code and stays in sync with it.
 
 **Intuition.**
-*Mechanism.* When Python compiles a `def`, it records the annotations (in `__annotations__`, §4) and otherwise treats them as inert — they don't wrap, check, or convert anything. A variable annotation with no value (`x: int`) doesn't even create the variable; it only registers the intended type.
+*Mechanism.* When Python compiles a `def`, it records the annotations (in `__annotations__`, Section 4) and otherwise treats them as inert — they don't wrap, check, or convert anything. A variable annotation with no value (`x: int`) doesn't even create the variable; it only registers the intended type.
 
 *Concrete bite.* A variable annotation with **no value** doesn't even create the variable — it only records the intended type:
 
@@ -87,7 +87,7 @@ NameError: name 'x' is not defined
 
 <div style="border-left:4px solid #195045;background:rgba(25,80,69,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-💡 **Earned rule.** Annotate function signatures and tricky variables to document intent and unlock tooling; skip obvious locals (`count = 0` needs no `: int`). The cost is essentially nil at runtime, and the payoff is real only if you actually run a checker (§5) — hints you never check are just comments that look official.
+💡 **Earned rule.** Annotate function signatures and tricky variables to document intent and unlock tooling; skip obvious locals (`count = 0` needs no `: int`). The cost is essentially nil at runtime, and the payoff is real only if you actually run a checker (Section 5) — hints you never check are just comments that look official.
 
 </div>
 
@@ -118,7 +118,7 @@ abab
 
 <div style="border-left:4px solid #195045;background:rgba(25,80,69,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-💡 **Earned rule.** Treat hints as *checked documentation*, not runtime contracts: to actually catch type errors, run a static checker like `mypy` (§5) in development/CI, or validate explicitly when you must enforce types at runtime (e.g. at a trust boundary). The cost of forgetting this is false confidence — annotated code is not validated code unless something checks it.
+💡 **Earned rule.** Treat hints as *checked documentation*, not runtime contracts: to actually catch type errors, run a static checker like `mypy` (Section 5) in development/CI, or validate explicitly when you must enforce types at runtime (e.g. at a trust boundary). The cost of forgetting this is false confidence — annotated code is not validated code unless something checks it.
 
 </div>
 

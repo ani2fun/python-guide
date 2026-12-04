@@ -22,7 +22,7 @@ The full archive is the tag `archive/prepare-gate` in the java-guide repo.
 | Output blocks | about 290, so roughly **115 runnable fences have no Output block**: unproved claims |
 | Objectives / checks / sources | **none** in any lesson |
 | Already verified | `04-how-python-works/03-functions-in-depth.md`: all 79 fences run and checked (commits `54795e1`, `7ec7062`), but no objectives, checks or sources |
-| Label styles | mixed: `**Output:**`, `**Output (illustrative timing)**`, `**Output** (when you type …)`, `**Output** (then an error)`. Normalise to the java-guide forms (§3 below) |
+| Label styles | mixed: `**Output:**`, `**Output (illustrative timing)**`, `**Output** (when you type …)`, `**Output** (then an error)`. Normalise to the java-guide forms (Section 3 below) |
 | `validate-book` | passes, with one warning: `book.json` `order: 6` is ignored for a satellite (remove it, as java-guide did in `d8c78ba`) |
 
 ## 2. Facts established for the sandbox (do not re-derive)
@@ -70,7 +70,7 @@ The full archive is the tag `archive/prepare-gate` in the java-guide repo.
 
 Delivered: `_tooling/{prove,prepare_lint,ledger,link_sources}.py`, `_prepare/RUNBOOK.md`,
 `_prepare/coverage-map.md`, `_prepare/revision-ledger.md`, and `book.json` without `order`.
-The proof conventions decided for Python are in RUNBOOK §4. In short: a traceback block may be
+The proof conventions decided for Python are in RUNBOOK Section 4. In short: a traceback block may be
 whole or trimmed, but it must end with the exception line.
 
 **Baseline** (`python3 _tooling/prove.py | tail -1`, Python 3.13.11, 2026-12-01, about 24 s):
@@ -87,7 +87,7 @@ whole or trimmed, but it must end with the exception line.
 
 Deviations from this plan, found in session 0:
 
-- **434 fences, not 406.** §1's count missed fences whose meta carries more than `run`. Use 434.
+- **434 fences, not 406.** Section 1's count missed fences whose meta carries more than `run`. Use 434.
 - **The syllabi moved on.** PCEP-30-02 and PCAP-31-03 are superseded by **PCEP-30-03** and
   **PCAP-31-04** (blueprint 1.5, revised 2026-11-02). The coverage map uses both, because PCEP covers
   the early chapters and PCAP the later ones.
@@ -100,7 +100,7 @@ Deviations from this plan, found in session 0:
 - The sandbox API needs a signed-in session ("Sign in to run code"). The traceback path `/w/main.py`
   was taken from synapse's recipe source, not from a fresh Run. Confirm both in session 7.
 
-## 4. The chain, per lesson (as java-guide `RUNBOOK.md` §3)
+## 4. The chain, per lesson (as java-guide `RUNBOOK.md` Section 3)
 
 Scaffold the record, then work through: audience, objectives, gaps (four lenses plus coverage-map rows), plan, and draft as surgery. The draft adds:
 - a non-example per mechanism;
@@ -113,7 +113,7 @@ After the draft: a separate fact-check pass, a review scored 1–5 on six criter
 Rules carried over:
 - **Never type an Output block.** Paste it from a run, or fill it by script from the fence's own run. This matters most for output with invisible characters.
 - **A mismatch is a finding.** Decide which side is wrong. There is no `--update`.
-- **One chapter per session.** At the chapter's end, land its lesson files on `main` by path (runbook §7a), and report in the §9 shape.
+- **One chapter per session.** At the chapter's end, land its lesson files on `main` by path (runbook Section 7a), and report in the Section 9 shape.
 - The user is the sole author of every commit: no AI attribution.
 - No subagents unless the user approves them first.
 
@@ -121,7 +121,7 @@ Rules carried over:
 
 | Session | Work |
 |---|---|
-| 0 | tooling port, runbook, coverage map, baseline (§3) |
+| 0 | tooling port, runbook, coverage map, baseline (Section 3) |
 | 1 | `01-first-steps` (5 lessons; the exemplar: prepare `01-what-is-python` first, the way java-guide's pilot set the shape) |
 | 2 | `02-control-flow` (6) |
 | 3 | `03-working-with-data` (4) |

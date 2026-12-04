@@ -321,7 +321,7 @@ n= 800000  plus=0.0245s  join=0.0176s  ratio=1.4x
 
 <div style="border-left:4px solid #6d28d9;background:rgba(109,40,217,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-🧪 **Predict, then check.** Build a function that formats a price as `"$1,234.50"` from the number `1234.5` using one f-string (hint: `,` and `.2f` combine as `:,.2f`). Then take `"the quick brown fox"`, split it into words, and `join` them back with newlines — predict the output before running. Finally, re-run the §5 benchmark at `n = [100000, 200000, 400000]` and confirm the `+=` time scales *linearly* (doubles, not quadruples) on this CPython runner.
+🧪 **Predict, then check.** Build a function that formats a price as `"$1,234.50"` from the number `1234.5` using one f-string (hint: `,` and `.2f` combine as `:,.2f`). Then take `"the quick brown fox"`, split it into words, and `join` them back with newlines — predict the output before running. Finally, re-run the Section 5 benchmark at `n = [100000, 200000, 400000]` and confirm the `+=` time scales *linearly* (doubles, not quadruples) on this CPython runner.
 
 </div>
 

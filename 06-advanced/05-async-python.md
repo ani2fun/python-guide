@@ -84,7 +84,7 @@ except StopIteration as done:
 returned: 'Hello, Ada'
 ```
 
-**Analysis.** `send(None)` resumed the frame; it ran to its `return`, which surfaced as `StopIteration` carrying the return value — the generator machinery, verbatim. This demystifies the whole system: *an event loop is just code that calls `send` on many of these frames, in a smart order.* `await` marks where a frame pauses; the loop decides who resumes next. That's §2.
+**Analysis.** `send(None)` resumed the frame; it ran to its `return`, which surfaced as `StopIteration` carrying the return value — the generator machinery, verbatim. This demystifies the whole system: *an event loop is just code that calls `send` on many of these frames, in a smart order.* `await` marks where a frame pauses; the loop decides who resumes next. That's Section 2.
 
 **Intuition.**
 *Mechanism.* `async def` makes a coroutine function; calling it builds a coroutine object — a suspended frame — that does nothing until *driven*: by `asyncio.run` (at the top), by `await` (inside other coroutines), or in principle by `send`, as above. `await x` runs `x` and suspends the current coroutine until `x` is done, handing the loop a chance to run others meanwhile.
@@ -140,7 +140,7 @@ flowchart TD
   RUN -- "returns" --> R
 ```
 
-Take a coroutine off the ready queue, `send()` into it (§1), and let it run — *uninterrupted* — until it either finishes or hits an `await` on something not ready. Then park it where its wait belongs (timer heap for `sleep`, selector for a socket), poll for completed waits, move the newly-ready back onto the queue, repeat. You can watch the hand-offs happen — `await asyncio.sleep(0)` means "I'm not waiting for anything, but let someone else run":
+Take a coroutine off the ready queue, `send()` into it (Section 1), and let it run — *uninterrupted* — until it either finishes or hits an `await` on something not ready. Then park it where its wait belongs (timer heap for `sleep`, selector for a socket), poll for completed waits, move the newly-ready back onto the queue, repeat. You can watch the hand-offs happen — `await asyncio.sleep(0)` means "I'm not waiting for anything, but let someone else run":
 
 ```python run
 import asyncio
@@ -167,7 +167,7 @@ A1 B1 A2 B2 A3 B3
 **Intuition.**
 *Mechanism.* `asyncio.run` builds the loop and runs the cycle above until the top coroutine finishes. `await` compiles to "suspend this frame and tell the loop what I'm waiting for"; resumption is the loop calling `send` when that wait completes. The "async magic" is bookkeeping: a queue, a heap, and one OS call (`select`/`kqueue`/`epoll`) that sleeps until *any* watched event fires — which is how one thread waits on ten thousand sockets at once.
 
-*Concrete bite.* The loop runs coroutines *one at a time, to their next `await`* — so a coroutine that takes 3 seconds between awaits keeps everyone else frozen for 3 seconds. That's not a bug in your tasks; it's the contract: cooperative means *you* are the scheduler's only source of switch points (§4 shows it going wrong).
+*Concrete bite.* The loop runs coroutines *one at a time, to their next `await`* — so a coroutine that takes 3 seconds between awaits keeps everyone else frozen for 3 seconds. That's not a bug in your tasks; it's the contract: cooperative means *you* are the scheduler's only source of switch points (Section 4 shows it going wrong).
 
 <div style="border-left:4px solid #195045;background:rgba(25,80,69,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
@@ -229,7 +229,7 @@ sequenceDiagram
 **Analysis.** Three `slow` calls each wait 0.2s. `gather` schedules all three; each runs to its `await` and parks (the diagram's top half), so all three sleeps are in flight together and the *total* is ~0.2s, not 0.6s. `gather` returns results in the **order you passed them** (`[1, 2, 3]`), regardless of which finished first. This scales absurdly well: `gather(*(fetch(u) for u in thousand_urls))` keeps a thousand waits in flight on one thread — where threads would need a thousand stacks, the loop needs a thousand parked frames.
 
 **Intuition.**
-*Mechanism.* `gather` wraps each coroutine in a task on the loop and completes when all of them do. Each runs until its `await asyncio.sleep`, yields, and the loop moves to the next — §2's cycle, with the timer heap holding three timers at once. Total time ≈ the *longest* single wait, not the sum.
+*Mechanism.* `gather` wraps each coroutine in a task on the loop and completes when all of them do. Each runs until its `await asyncio.sleep`, yields, and the loop moves to the next — Section 2's cycle, with the timer heap holding three timers at once. Total time ≈ the *longest* single wait, not the sum.
 
 *Concrete bite.* Awaiting them one at a time instead is serial — the waits don't overlap:
 
@@ -286,7 +286,7 @@ print(asyncio.run(main()))
 0.6
 ```
 
-**Analysis.** This is the §3 program with one change — `time.sleep` instead of `await asyncio.sleep` — and the time jumps from 0.2s to 0.6s. `time.sleep` is *blocking*: it doesn't yield to the loop, so each `bad` runs to completion before the next starts (§2's concrete bite, measured). `gather` couldn't overlap anything, because no coroutine ever gave up control.
+**Analysis.** This is the Section 3 program with one change — `time.sleep` instead of `await asyncio.sleep` — and the time jumps from 0.2s to 0.6s. `time.sleep` is *blocking*: it doesn't yield to the loop, so each `bad` runs to completion before the next starts (Section 2's concrete bite, measured). `gather` couldn't overlap anything, because no coroutine ever gave up control.
 
 And here is the same program *repaired* without an async version of the blocking call existing at all — `asyncio.to_thread` ships the blocking work to a worker thread and awaits it:
 
@@ -389,7 +389,7 @@ SyntaxError: 'await' outside async function
 
 <div style="border-left:4px solid #6d28d9;background:rgba(109,40,217,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-🧪 **Predict, then check.** Predict the total time of `gather(slow(1), slow(2))` versus `await slow(1); await slow(2)` when each `slow` waits 0.3s. Then predict the §2 interleaving if `worker("A")` used `await asyncio.sleep(0)` but `worker("B")` printed all three steps with *no* await — and why B's part is then uninterruptible. Finally, predict what happens to the §4 timing if you change `time.sleep(0.2)` to `await asyncio.sleep(0.2)`. Those predictions are the entire async model: awaited overlaps, unawaited hogs, blocking ruins it.
+🧪 **Predict, then check.** Predict the total time of `gather(slow(1), slow(2))` versus `await slow(1); await slow(2)` when each `slow` waits 0.3s. Then predict the Section 2 interleaving if `worker("A")` used `await asyncio.sleep(0)` but `worker("B")` printed all three steps with *no* await — and why B's part is then uninterruptible. Finally, predict what happens to the Section 4 timing if you change `time.sleep(0.2)` to `await asyncio.sleep(0.2)`. Those predictions are the entire async model: awaited overlaps, unawaited hogs, blocking ruins it.
 
 </div>
 

@@ -153,7 +153,7 @@ A string can't be edited in place, so `word[0] = "b"` is a `TypeError`. To "chan
 
 <div style="border-left:4px solid #195045;background:rgba(25,80,69,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-💡 **Earned rule.** Use lists when the collection needs to change (add, remove, reorder); use strings/tuples when it shouldn't. The cost of mutability is exactly §5's trap — a mutable object shared under two names can be changed through either — so mutability buys convenience at the price of aliasing surprises.
+💡 **Earned rule.** Use lists when the collection needs to change (add, remove, reorder); use strings/tuples when it shouldn't. The cost of mutability is exactly Section 5's trap — a mutable object shared under two names can be changed through either — so mutability buys convenience at the price of aliasing surprises.
 
 </div>
 
@@ -273,7 +273,7 @@ cherry
 **Analysis.** The loop bound `fruit` to each element in order. No indexing needed — `for item in list` is the idiomatic way to process every element.
 
 **Intuition.**
-*Mechanism.* A variable doesn't *hold* a list — it **points at** one list object (a foreshadowing of [the object model](/synapse/programming-languages/python/how-python-works/the-object-model)). Assigning that variable to another name makes a second pointer to the *same* list, not a copy. Because lists are mutable (§2), a change through either name is visible through both.
+*Mechanism.* A variable doesn't *hold* a list — it **points at** one list object (a foreshadowing of [the object model](/synapse/programming-languages/python/how-python-works/the-object-model)). Assigning that variable to another name makes a second pointer to the *same* list, not a copy. Because lists are mutable (Section 2), a change through either name is visible through both.
 
 *Concrete bite.* This is the aliasing trap — `b = a` shares one list:
 

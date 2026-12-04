@@ -320,7 +320,7 @@ Cat -> Animal: "is-a"
 
 <div style="border-left:4px solid #195045;background:rgba(25,80,69,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-💡 **Earned rule.** Prefer composition (has-a) unless there is a genuine is-a relationship that you want to expose through the type system; reach for inheritance when subtypes must be *substitutable* for the base (§4's `isinstance`). The cost of deep inheritance is fragility — long chains where a parent change breaks distant descendants and behaviour is scattered across levels; composition trades a little forwarding boilerplate for parts you can reason about, test, and replace in isolation.
+💡 **Earned rule.** Prefer composition (has-a) unless there is a genuine is-a relationship that you want to expose through the type system; reach for inheritance when subtypes must be *substitutable* for the base (Section 4's `isinstance`). The cost of deep inheritance is fragility — long chains where a parent change breaks distant descendants and behaviour is scattered across levels; composition trades a little forwarding boilerplate for parts you can reason about, test, and replace in isolation.
 
 </div>
 

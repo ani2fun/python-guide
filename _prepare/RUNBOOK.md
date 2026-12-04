@@ -77,7 +77,7 @@ to the interpreter it prints).
      **Code in a quiz goes in `"input"`** with `"lang": "python"`: newlines as `\n`, 4-space indents,
      one statement per line. Never put code inline in `"prompt"`; the card shows `input` as a
      highlighted slab between the question and the options. `lang` needs an `input`;
-   - `## 📚 Sources`: a numbered list, each cited inline as `<abbr title="Short source name, §x">[n]</abbr>`.
+   - `## 📚 Sources`: a numbered list, each cited inline as `<abbr title="Short source name, Section x">[n]</abbr>`.
      Write the entry as `N. *Title* — <https://…>`, then run `python3 _tooling/link_sources.py`, which turns
      each cite and entry into a link that opens in a new tab (idempotent; `--check` exits 1 if a lesson needs it);
    - TOC entries `8. [Check yourself](#-check-yourself)` and `9. [Sources](#-sources)`;
@@ -217,7 +217,7 @@ Fence rules:
 
 - **One chapter per session.** Stop at the chapter's end and report (section 9). Do not start the next chapter.
 - A `GAP` too big for a section (`match`-`case`; `pathlib`, `csv` and binary files) is a new lesson, written in
-  session 7, after the loop (coverage map §4). Do not write it inside a chapter session.
+  session 7, after the loop (coverage map Section 4). Do not write it inside a chapter session.
 - These checks cannot run in the cloud: `validate-book` (the PR's CI runs it) and the running-app check (the
   user runs it locally, per chapter). Say so in the report; don't claim them.
 - No subagents unless the user approves them first.

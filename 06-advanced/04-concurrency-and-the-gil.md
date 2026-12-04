@@ -118,9 +118,9 @@ pa <-> pb: "no shared memory —\ndata is pickled across" {
 ```
 
 **Intuition.**
-*Mechanism.* The OS scheduler hands each runnable thread a slice of CPU time, on any available core, in an order you don't control. Two threads on two cores *can* genuinely execute at the same instant — that part of the multithreading story is fully real in Python. What CPython adds is one constraint on top (the oval in the diagram): to run *Python bytecode*, a thread must hold the process's single GIL — §3 explains what that lock is for.
+*Mechanism.* The OS scheduler hands each runnable thread a slice of CPU time, on any available core, in an order you don't control. Two threads on two cores *can* genuinely execute at the same instant — that part of the multithreading story is fully real in Python. What CPython adds is one constraint on top (the oval in the diagram): to run *Python bytecode*, a thread must hold the process's single GIL — Section 3 explains what that lock is for.
 
-*Concrete bite.* "Threads share everything" cuts both ways. Passing a 100 MB structure to a thread costs nothing (it's the same object); passing it to a process means serialising all 100 MB across. But sharing is also the danger: two threads *mutating* the same object interleave unpredictably (§4), a problem processes are immune to by construction.
+*Concrete bite.* "Threads share everything" cuts both ways. Passing a 100 MB structure to a thread costs nothing (it's the same object); passing it to a process means serialising all 100 MB across. But sharing is also the danger: two threads *mutating* the same object interleave unpredictably (Section 4), a problem processes are immune to by construction.
 
 <div style="border-left:4px solid #195045;background:rgba(25,80,69,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
@@ -156,13 +156,13 @@ print(results)
 **Analysis.** Three `fetch` calls each "wait" 0.1s. Run sequentially they'd take ~0.3s; with three threads they overlap and finish in ~0.1s. `pool.map` preserves input order in the results. This is the sweet spot for threads: work that's mostly *waiting*, where overlapping the waits is a real win.
 
 **Intuition.**
-*Mechanism.* A `ThreadPoolExecutor` runs callables on worker threads that share the process's memory (§1). While one thread is blocked on I/O (like `sleep` or a socket read), Python hands the GIL to another — so the *waits* overlap even though only one thread runs Python code at any instant.
+*Mechanism.* A `ThreadPoolExecutor` runs callables on worker threads that share the process's memory (Section 1). While one thread is blocked on I/O (like `sleep` or a socket read), Python hands the GIL to another — so the *waits* overlap even though only one thread runs Python code at any instant.
 
-*Concrete bite.* The catch is what overlaps: threads help only when the work *releases the GIL* (I/O, `sleep`). For pure computation they don't (§3). Many people add threads to a CPU-heavy loop expecting a speedup and get none — the bite is in the next section, where the timing makes it undeniable.
+*Concrete bite.* The catch is what overlaps: threads help only when the work *releases the GIL* (I/O, `sleep`). For pure computation they don't (Section 3). Many people add threads to a CPU-heavy loop expecting a speedup and get none — the bite is in the next section, where the timing makes it undeniable.
 
 <div style="border-left:4px solid #195045;background:rgba(25,80,69,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-💡 **Earned rule.** Reach for `ThreadPoolExecutor` to overlap **I/O-bound** work (HTTP requests, file/db reads) — the win scales with how much time is spent waiting. The cost: threads share memory, so any *shared mutable state* needs locking (§4), and they do nothing for CPU-bound work.
+💡 **Earned rule.** Reach for `ThreadPoolExecutor` to overlap **I/O-bound** work (HTTP requests, file/db reads) — the win scales with how much time is spent waiting. The cost: threads share memory, so any *shared mutable state* needs locking (Section 4), and they do nothing for CPU-bound work.
 
 </div>
 
@@ -170,7 +170,7 @@ print(results)
 
 ## 3. The GIL: what it protects and when it lets go
 
-Now the lock itself — and first, *why it exists*, because the GIL is not a design mistake; it's a bargain. CPython manages memory by **reference counting** ([Tutorial 16](/synapse/programming-languages/python/how-python-works/the-object-model)): every object carries a count of the names and containers holding it, incremented and decremented constantly as your code runs. Those little `+1`/`-1` updates — and a raft of other interpreter internals — are exactly the kind of read-modify-write that threads corrupt (§4 shows the pattern). CPython's founding bargain: instead of taking a fine-grained lock around every one of those updates (slow for everyone, always), take **one big lock around the whole interpreter** — single-threaded code pays nothing, and the interpreter's own bookkeeping can never race. The GIL *protects the interpreter's internals*, and your single-threaded speed, at the price of one-bytecode-at-a-time.
+Now the lock itself — and first, *why it exists*, because the GIL is not a design mistake; it's a bargain. CPython manages memory by **reference counting** ([Tutorial 16](/synapse/programming-languages/python/how-python-works/the-object-model)): every object carries a count of the names and containers holding it, incremented and decremented constantly as your code runs. Those little `+1`/`-1` updates — and a raft of other interpreter internals — are exactly the kind of read-modify-write that threads corrupt (Section 4 shows the pattern). CPython's founding bargain: instead of taking a fine-grained lock around every one of those updates (slow for everyone, always), take **one big lock around the whole interpreter** — single-threaded code pays nothing, and the interpreter's own bookkeeping can never race. The GIL *protects the interpreter's internals*, and your single-threaded speed, at the price of one-bytecode-at-a-time.
 
 The letting-go has two triggers. First, a clock — a running thread is asked to release the GIL every *switch interval* so others get a turn:
 
@@ -184,7 +184,7 @@ print(sys.getswitchinterval())
 0.005
 ```
 
-Second — and this is the load-bearing one — **a thread releases the GIL when it's about to block on I/O** (socket reads, file reads, `time.sleep`), because waiting on the network needs no bytecode. That release is exactly why §2's fetches overlapped:
+Second — and this is the load-bearing one — **a thread releases the GIL when it's about to block on I/O** (socket reads, file reads, `time.sleep`), because waiting on the network needs no bytecode. That release is exactly why Section 2's fetches overlapped:
 
 ```mermaid
 ---
@@ -249,7 +249,7 @@ sequential=0.246s  2-threads=0.219s
 
 <div style="border-left:4px solid #195045;background:rgba(25,80,69,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-💡 **Earned rule.** Don't use threads to speed up CPU-bound work — use **processes** (§6), or read §7 for where CPython itself is heading. Threads are for overlapping waits. The cost/boundary: this is a *CPython* property, the price of its no-locks-in-single-threaded-code bargain; one more C-extension nuance worth knowing is that heavy NumPy/hash-computation code often releases the GIL itself, which is why "it scaled fine in NumPy" and "pure-Python loops don't scale" are both true.
+💡 **Earned rule.** Don't use threads to speed up CPU-bound work — use **processes** (Section 6), or read Section 7 for where CPython itself is heading. Threads are for overlapping waits. The cost/boundary: this is a *CPython* property, the price of its no-locks-in-single-threaded-code bargain; one more C-extension nuance worth knowing is that heavy NumPy/hash-computation code often releases the GIL itself, which is why "it scaled fine in NumPy" and "pure-Python loops don't scale" are both true.
 
 </div>
 
@@ -257,7 +257,7 @@ sequential=0.246s  2-threads=0.219s
 
 ## 4. Shared state, atomicity, and locks
 
-Threads share memory (§1), which is convenient and dangerous: when two threads update the same variable, the updates can interleave and corrupt it. A `Lock` serialises access to shared state.
+Threads share memory (Section 1), which is convenient and dangerous: when two threads update the same variable, the updates can interleave and corrupt it. A `Lock` serialises access to shared state.
 
 ```python run
 import threading
@@ -308,11 +308,11 @@ dis.dis(inc)
               RETURN_VALUE
 ```
 
-*Concrete bite.* `c += 1` is `LOAD_FAST` (read) → `BINARY_OP` (add) → `STORE_FAST` (write) — three steps. If a thread switch happens *between* the read and the write, two threads read the same value, both add one, and both write back the same result: **one increment is lost**. The GIL guarantees each *bytecode* is atomic, but not a *sequence* of them. Here is the properly unsettling part: on today's CPython this race is *hard to catch* — the switch interval is an eternity next to three bytecodes, so the unlocked counter usually comes out right, run after run (even deliberately shrinking the interval rarely exposes it). "The GIL is not your lock" is therefore a rule you must take from the mechanism, not from a failing test — the race is real, it simply hides until production load, a slower compound update, or a different interpreter build (§7) finally lands a switch inside the window.
+*Concrete bite.* `c += 1` is `LOAD_FAST` (read) → `BINARY_OP` (add) → `STORE_FAST` (write) — three steps. If a thread switch happens *between* the read and the write, two threads read the same value, both add one, and both write back the same result: **one increment is lost**. The GIL guarantees each *bytecode* is atomic, but not a *sequence* of them. Here is the properly unsettling part: on today's CPython this race is *hard to catch* — the switch interval is an eternity next to three bytecodes, so the unlocked counter usually comes out right, run after run (even deliberately shrinking the interval rarely exposes it). "The GIL is not your lock" is therefore a rule you must take from the mechanism, not from a failing test — the race is real, it simply hides until production load, a slower compound update, or a different interpreter build (Section 7) finally lands a switch inside the window.
 
 <div style="border-left:4px solid #195045;background:rgba(25,80,69,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-💡 **Earned rule.** Protect every shared mutable variable with a `Lock` (or avoid sharing — pass data via a `queue.Queue` (§5), or return results from `pool.map`). Don't trust the GIL to make your updates safe: it serialises bytecodes, not your logic. The cost of a lock is contention (threads wait for it) and the risk of deadlock if you hold several — so keep critical sections small and lock ordering consistent.
+💡 **Earned rule.** Protect every shared mutable variable with a `Lock` (or avoid sharing — pass data via a `queue.Queue` (Section 5), or return results from `pool.map`). Don't trust the GIL to make your updates safe: it serialises bytecodes, not your logic. The cost of a lock is contention (threads wait for it) and the risk of deadlock if you hold several — so keep critical sections small and lock ordering consistent.
 
 </div>
 
@@ -320,7 +320,7 @@ dis.dis(inc)
 
 ## 5. Handing off work: `queue.Queue`
 
-The lock in §4 defends shared state; a often-better move is to *stop sharing state*. `queue.Queue` is a thread-safe conveyor belt: producers `put`, consumers `get`, and all the locking lives inside the queue — your code never touches a shared variable at all.
+The lock in Section 4 defends shared state; a often-better move is to *stop sharing state*. `queue.Queue` is a thread-safe conveyor belt: producers `put`, consumers `get`, and all the locking lives inside the queue — your code never touches a shared variable at all.
 
 ```python run
 import queue, threading, time
@@ -369,7 +369,7 @@ all done
 **Analysis.** One producer feeds two consumers through a bounded queue and *no user code ever locks anything*. The `maxsize=2` bound applies **backpressure** — the producer runs at most two items ahead, then blocks in `put` until a consumer catches up, so memory can't balloon. Shutdown is a protocol, not a flag: the `DONE` sentinel rides the same channel as the data, and each consumer re-enqueues it on the way out so the *other* consumer finds it too. Items are consumed exactly once — the queue's internal lock guarantees no two consumers get the same item.
 
 **Intuition.**
-*Mechanism.* `queue.Queue` wraps a deque in exactly the lock-and-wait machinery you'd otherwise hand-write: `put` on a full queue and `get` on an empty one park the thread until the condition changes, then the queue wakes exactly the right waiters. It's §4 done by the standard library, plus flow control.
+*Mechanism.* `queue.Queue` wraps a deque in exactly the lock-and-wait machinery you'd otherwise hand-write: `put` on a full queue and `get` on an empty one park the thread until the condition changes, then the queue wakes exactly the right waiters. It's Section 4 done by the standard library, plus flow control.
 
 *Concrete bite.* The subtle shutdown bug: with two consumers and only *one* sentinel that isn't re-enqueued, one consumer exits and the other blocks in `q.get()` forever — the program never finishes. Coordination bugs move from "corrupted data" to "hangs"; the sentinel-passing idiom (or one sentinel per consumer) is the standard cure.
 
@@ -383,7 +383,7 @@ all done
 
 ## 6. Processes for CPU-bound parallelism
 
-For real CPU parallelism you need separate **processes**, each with its own interpreter and its own GIL (§1's right-hand diagram). `ProcessPoolExecutor` has the same API as `ThreadPoolExecutor`. (This sandbox can't spawn processes, so both examples below are shown statically, with outputs captured on a normal machine — an Apple-silicon laptop, Python 3.13.)
+For real CPU parallelism you need separate **processes**, each with its own interpreter and its own GIL (Section 1's right-hand diagram). `ProcessPoolExecutor` has the same API as `ThreadPoolExecutor`. (This sandbox can't spawn processes, so both examples below are shown statically, with outputs captured on a normal machine — an Apple-silicon laptop, Python 3.13.)
 
 ```python
 import time
@@ -458,7 +458,7 @@ parent's results list:   []
 
 ## 7. The free-threaded future
 
-Everything above described CPython's founding bargain (§3). That bargain is being renegotiated: **PEP 703** adds a build of CPython *without* a GIL — **free-threading** — official since 3.13 as an optional, separately compiled interpreter (installers ship both), with performance and ecosystem support improving through 3.14. What it removes is only the interpreter-wide lock: reference counting and internals become thread-safe by finer-grained means. What it does *not* remove is a single one of §4's obligations — your races are still races; without the GIL's coarse serialisation they get *more* opportunities to fire, not fewer. Same machine as §6, same `burn`, two threads, the free-threaded 3.13 build (static — this sandbox runs the standard build):
+Everything above described CPython's founding bargain (Section 3). That bargain is being renegotiated: **PEP 703** adds a build of CPython *without* a GIL — **free-threading** — official since 3.13 as an optional, separately compiled interpreter (installers ship both), with performance and ecosystem support improving through 3.14. What it removes is only the interpreter-wide lock: reference counting and internals become thread-safe by finer-grained means. What it does *not* remove is a single one of Section 4's obligations — your races are still races; without the GIL's coarse serialisation they get *more* opportunities to fire, not fewer. Same machine as Section 6, same `burn`, two threads, the free-threaded 3.13 build (static — this sandbox runs the standard build):
 
 ```python
 import sys, time, threading
@@ -491,16 +491,16 @@ Python 3.13.11  GIL enabled: False
 sequential=0.266s  2-threads=0.137s  speedup=1.9x
 ```
 
-**Analysis.** The same two-thread CPU experiment that ran at 1.0× in §3 runs at **1.9×** here — threads finally computing in parallel, in pure Python, in one process. (`sys._is_gil_enabled()` confirms which build you're on; on the standard build it returns `True` and this program prints §3's flat timings.) The catch shows up where you can't see it: single-threaded code on the free-threaded build runs several percent slower — the fine-grained safety that replaces the GIL isn't free — and C extensions need explicit support, which the ecosystem is still rolling out.
+**Analysis.** The same two-thread CPU experiment that ran at 1.0× in Section 3 runs at **1.9×** here — threads finally computing in parallel, in pure Python, in one process. (`sys._is_gil_enabled()` confirms which build you're on; on the standard build it returns `True` and this program prints Section 3's flat timings.) The catch shows up where you can't see it: single-threaded code on the free-threaded build runs several percent slower — the fine-grained safety that replaces the GIL isn't free — and C extensions need explicit support, which the ecosystem is still rolling out.
 
 **Intuition.**
 *Mechanism.* Free-threading replaces the one-big-lock strategy with per-object locking and a redesigned (biased/deferred) reference-counting scheme, so interpreter internals stay consistent without stopping the world. The interpreter becomes what most other languages' runtimes already are — genuinely multi-threaded — bringing with it the memory-visibility discipline those languages have always needed.
 
-*Concrete bite.* §4's hidden race is the bite, sharpened: code that silently relied on the GIL's coarse atomicity ("it's just a dict update, the GIL makes it safe-ish") loses that accidental protection here. The lesson's locking rules weren't pedantry — they were forward compatibility.
+*Concrete bite.* Section 4's hidden race is the bite, sharpened: code that silently relied on the GIL's coarse atomicity ("it's just a dict update, the GIL makes it safe-ish") loses that accidental protection here. The lesson's locking rules weren't pedantry — they were forward compatibility.
 
 <div style="border-left:4px solid #195045;background:rgba(25,80,69,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-💡 **Earned rule.** Write locking-correct threaded code *today* (locks around shared mutations, queues for hand-off) and it runs correctly on both builds — the GIL build forgives, the free-threaded build rewards. The cost of adopting free-threading now: single-thread overhead, maturing C-extension support, and a second build to test against; the benefit, when it fits: §6-style parallelism without pickling, in shared memory.
+💡 **Earned rule.** Write locking-correct threaded code *today* (locks around shared mutations, queues for hand-off) and it runs correctly on both builds — the GIL build forgives, the free-threaded build rewards. The cost of adopting free-threading now: single-thread overhead, maturing C-extension support, and a second build to test against; the benefit, when it fits: Section 6-style parallelism without pickling, in shared memory.
 
 </div>
 
@@ -530,7 +530,7 @@ query a database                 I/O-bound   -> threads or async
 train a model in pure Python     CPU-bound   -> processes
 ```
 
-**Analysis.** I/O-bound work (waiting on the network or disk) overlaps beautifully with threads — or with [async](/synapse/programming-languages/python/advanced/async-python), which scales to far more concurrent waits per thread. CPU-bound work (pure computation) needs processes to use multiple cores — today; on a free-threaded build (§7), threads become a real contender for CPU work too, once your dependencies support it. The GIL is why this split exists at all.
+**Analysis.** I/O-bound work (waiting on the network or disk) overlaps beautifully with threads — or with [async](/synapse/programming-languages/python/advanced/async-python), which scales to far more concurrent waits per thread. CPU-bound work (pure computation) needs processes to use multiple cores — today; on a free-threaded build (Section 7), threads become a real contender for CPU work too, once your dependencies support it. The GIL is why this split exists at all.
 
 **Intuition.**
 *Mechanism.* Threads and async overlap *waiting* (the GIL is released or yielded during I/O); processes overlap *computing* (each has its own GIL). Matching the tool to the bottleneck is the whole game — using the wrong one gives no speedup (threads on CPU work) or needless complexity (processes for a few HTTP calls).
@@ -576,7 +576,7 @@ train a model in pure Python     CPU-bound   -> processes
 
 <div style="border-left:4px solid #6d28d9;background:rgba(109,40,217,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-🧪 **Predict, then check.** Take the §2 `fetch` example and predict its result list (and roughly its wall time vs sequential). Then predict whether wrapping the §3 `burn` in *four* threads instead of two would approach a 4× speedup — and why not — and what the same change does on a free-threaded build. Next, §5's queue: predict what happens if the producer forgets to `put(DONE)` entirely. Finally, reason about the §4 counter: with the `Lock` it's `400000`; without it, why is the result *unpredictable in principle yet usually correct in practice* — and why is that the worst possible combination for testing? That last question is the GIL's subtlety in one sentence.
+🧪 **Predict, then check.** Take the Section 2 `fetch` example and predict its result list (and roughly its wall time vs sequential). Then predict whether wrapping the Section 3 `burn` in *four* threads instead of two would approach a 4× speedup — and why not — and what the same change does on a free-threaded build. Next, Section 5's queue: predict what happens if the producer forgets to `put(DONE)` entirely. Finally, reason about the Section 4 counter: with the `Lock` it's `400000`; without it, why is the result *unpredictable in principle yet usually correct in practice* — and why is that the worst possible combination for testing? That last question is the GIL's subtlety in one sentence.
 
 </div>
 

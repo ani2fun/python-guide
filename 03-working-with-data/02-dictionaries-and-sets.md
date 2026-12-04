@@ -130,10 +130,10 @@ print(list(od.keys()))
 ['z', 'a', 'm']
 ```
 
-**Analysis.** `d[key]` retrieves a value; `d[key] = v` inserts or overwrites. `.keys()`, `.values()`, `.items()` are *live views* onto the dict (they reflect later changes and are iterable), and `.items()` yields `(key, value)` tuples — perfect for unpacking ([Sequences §8](/synapse/programming-languages/python/working-with-data/sequences)). Since Python 3.7, iteration yields keys in **insertion order** (`z, a, m`, not sorted). Sets still do **not** guarantee order.
+**Analysis.** `d[key]` retrieves a value; `d[key] = v` inserts or overwrites. `.keys()`, `.values()`, `.items()` are *live views* onto the dict (they reflect later changes and are iterable), and `.items()` yields `(key, value)` tuples — perfect for unpacking ([Sequences, Section 8](/synapse/programming-languages/python/working-with-data/sequences)). Since Python 3.7, iteration yields keys in **insertion order** (`z, a, m`, not sorted). Sets still do **not** guarantee order.
 
 **Intuition.**
-*Mechanism.* A dict is a lookup table keyed by hash (§1), so `d[key]` is O(1) average whether the dict holds ten or ten million entries. The views aren't snapshots — they're *live*, tied to the dict.
+*Mechanism.* A dict is a lookup table keyed by hash (Section 1), so `d[key]` is O(1) average whether the dict holds ten or ten million entries. The views aren't snapshots — they're *live*, tied to the dict.
 
 *Concrete bite.* Because views are live, mutating a dict's *size* while iterating raises mid-loop:
 
@@ -154,7 +154,7 @@ Adding keys during iteration would invalidate the view's cursor, so Python stops
 
 <div style="border-left:4px solid #195045;background:rgba(25,80,69,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-💡 **Earned rule.** Use a dict whenever you have a *lookup* relationship (name → record, word → count, id → object) — access stays fast at any size. Iterate pairs with `.items()`, and rely on insertion-order being preserved (handy for the dedup trick in §9). When you need to modify a dict's size during a loop, iterate a *materialized snapshot* (`list(d)`), not the live view.
+💡 **Earned rule.** Use a dict whenever you have a *lookup* relationship (name → record, word → count, id → object) — access stays fast at any size. Iterate pairs with `.items()`, and rely on insertion-order being preserved (handy for the dedup trick in Section 9). When you need to modify a dict's size during a loop, iterate a *materialized snapshot* (`list(d)`), not the live view.
 
 </div>
 
@@ -280,7 +280,7 @@ TypeError: unhashable type: 'list'
 **Analysis.** A list's contents can change, which would change its hash and break the table, so Python forbids lists as keys (and as set members). Tuples *are* allowed — *if* everything inside them is also hashable. This connects straight to [the object model](/synapse/programming-languages/python/how-python-works/the-object-model): hashability ≈ immutability.
 
 **Intuition.**
-*Mechanism.* Hashability is the storage contract from §1: a key's hash must stay constant for its whole time in the table. Immutable objects satisfy this trivially; mutable ones can't, so they're rejected. Hashability of a container is *recursive* — a tuple is hashable only if everything inside it is.
+*Mechanism.* Hashability is the storage contract from Section 1: a key's hash must stay constant for its whole time in the table. Immutable objects satisfy this trivially; mutable ones can't, so they're rejected. Hashability of a container is *recursive* — a tuple is hashable only if everything inside it is.
 
 *Concrete bite.* This is exactly why tuples beat lists for *composite* keys:
 
@@ -480,10 +480,10 @@ print(list(dict.fromkeys([1, 1, 2, 3, 3, 3])))  # dedup, keep order
 [1, 2, 3]
 ```
 
-**Analysis.** A regular `set` is mutable and therefore unhashable; `frozenset` is the immutable version you can nest or use as a key. For deduplication, `set(x)` is fastest but unordered; `list(dict.fromkeys(x))` removes duplicates *while preserving insertion order*, leveraging the dict order guarantee from §2.
+**Analysis.** A regular `set` is mutable and therefore unhashable; `frozenset` is the immutable version you can nest or use as a key. For deduplication, `set(x)` is fastest but unordered; `list(dict.fromkeys(x))` removes duplicates *while preserving insertion order*, leveraging the dict order guarantee from Section 2.
 
 **Intuition.**
-*Mechanism.* A regular `set` is mutable, hence unhashable, hence can't be a key or a member of another set; `frozenset` is the immutable counterpart that can. For dedup, `set(x)` collapses duplicates by hashing but discards order; `dict.fromkeys(x)` uses the keys-are-unique-and-ordered property (§2) to dedup *and* keep first-seen order.
+*Mechanism.* A regular `set` is mutable, hence unhashable, hence can't be a key or a member of another set; `frozenset` is the immutable counterpart that can. For dedup, `set(x)` collapses duplicates by hashing but discards order; `dict.fromkeys(x)` uses the keys-are-unique-and-ordered property (Section 2) to dedup *and* keep first-seen order.
 
 *Concrete bite.* The choice matters when order carries meaning — `set()` will scramble it:
 
@@ -540,7 +540,7 @@ Dedup a playlist or a log with `set()` and you may shuffle it; `dict.fromkeys` p
 
 <div style="border-left:4px solid #6d28d9;background:rgba(109,40,217,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-🧪 **Predict, then check.** Build the §3 frequency-counter from memory (`counts.get(ch, 0) + 1`) on the word `"mississippi"`, and predict the exact dict, **including key order**. Then rewrite the §8 membership check with `seen = set()` and reason about why it changes the loop from O(n²) to O(n). Those two patterns — counting with `get` and set membership — are the most common dict/set moves in real code.
+🧪 **Predict, then check.** Build the Section 3 frequency-counter from memory (`counts.get(ch, 0) + 1`) on the word `"mississippi"`, and predict the exact dict, **including key order**. Then rewrite the Section 8 membership check with `seen = set()` and reason about why it changes the loop from O(n²) to O(n). Those two patterns — counting with `get` and set membership — are the most common dict/set moves in real code.
 
 </div>
 

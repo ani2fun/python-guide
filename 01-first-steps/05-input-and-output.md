@@ -163,13 +163,13 @@ print(price * 2)
 ```
 
 **Intuition.**
-*Mechanism.* `int()` and `float()` **parse** a string — read its characters and build the corresponding number. They're the bridge from "text the user typed" to "a number you can compute with," and they're the missing step in the §2 trap.
+*Mechanism.* `int()` and `float()` **parse** a string — read its characters and build the corresponding number. They're the bridge from "text the user typed" to "a number you can compute with," and they're the missing step in the Section 2 trap.
 
 *Concrete bite.* The fix for the `555` bug is one conversion: wrap the input in `int()` before the maths. `int("5") * 3` is `15`, the answer you wanted — string-times-number was the bug, number-times-number is the fix.
 
 <div style="border-left:4px solid #195045;background:rgba(25,80,69,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-💡 **Earned rule.** Convert input at the boundary: read it as text, `int()`/`float()` it immediately, then work with the number. The cost is that conversion can *fail* if the text isn't a valid number — which is the subject of §5.
+💡 **Earned rule.** Convert input at the boundary: read it as text, `int()`/`float()` it immediately, then work with the number. The cost is that conversion can *fail* if the text isn't a valid number — which is the subject of Section 5.
 
 </div>
 
@@ -282,7 +282,7 @@ ValueError: invalid literal for int() with base 10: '3.5'
 
 <div style="border-left:4px solid #6d28d9;background:rgba(109,40,217,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-🧪 **Predict, then check.** Imagine a user runs the §4 adder and types `10` then `20`. Predict the exact output. Now suppose they type `10` then `twenty` — predict what happens and name the error. Finally, rewrite the runnable twin so it computes the *average* of `a` and `b` (hint: convert, add, divide by 2 — and recall from [Tutorial 3](/synapse/programming-languages/python/first-steps/numbers-and-arithmetic) which division operator and which precedence you need). Build it and confirm.
+🧪 **Predict, then check.** Imagine a user runs the Section 4 adder and types `10` then `20`. Predict the exact output. Now suppose they type `10` then `twenty` — predict what happens and name the error. Finally, rewrite the runnable twin so it computes the *average* of `a` and `b` (hint: convert, add, divide by 2 — and recall from [Tutorial 3](/synapse/programming-languages/python/first-steps/numbers-and-arithmetic) which division operator and which precedence you need). Build it and confirm.
 
 </div>
 

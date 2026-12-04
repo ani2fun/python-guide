@@ -106,7 +106,7 @@ ValueError: invalid literal for int() with base 10: 'oops'
 
 <div style="border-left:4px solid #195045;background:rgba(25,80,69,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-💡 **Earned rule.** Catch the **specific** exception type(s) you expect and know how to handle. The cost of matching the wrong type is no protection at all (the real error still crashes you); the benefit of specificity is in §2 — a narrow `except` won't accidentally swallow unrelated failures.
+💡 **Earned rule.** Catch the **specific** exception type(s) you expect and know how to handle. The cost of matching the wrong type is no protection at all (the real error still crashes you); the benefit of specificity is in Section 2 — a narrow `except` won't accidentally swallow unrelated failures.
 
 </div>
 

@@ -317,7 +317,7 @@ checked
 
 <div style="border-left:4px solid #6d28d9;background:rgba(109,40,217,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-🧪 **Predict, then check.** Write a grade classifier for `score = 85` using `if`/`elif`/`else` that prints `A` (≥90), `B` (≥80), `C` (≥70), else `F`. Predict the output. Now deliberately reorder it worst-first (`if score >= 70` at the top) and predict what `85` prints with the broken order. Build both as runnable blocks and confirm — the contrast is the lesson of §3.
+🧪 **Predict, then check.** Write a grade classifier for `score = 85` using `if`/`elif`/`else` that prints `A` (≥90), `B` (≥80), `C` (≥70), else `F`. Predict the output. Now deliberately reorder it worst-first (`if score >= 70` at the top) and predict what `85` prints with the broken order. Build both as runnable blocks and confirm — the contrast is the lesson of Section 3.
 
 </div>
 

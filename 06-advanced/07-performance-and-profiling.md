@@ -68,7 +68,7 @@ print(f"10000 runs took {t:.4f}s")
 
 <div style="border-left:4px solid #195045;background:rgba(25,80,69,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-💡 **Earned rule.** Use `timeit` for small, fast snippets (with a large `number`), and divide by `number` for per-call time; for whole programs use a profiler (§4) instead. The cost/boundary: microbenchmarks are notoriously misleading out of context — a snippet's speed in isolation rarely reflects its impact in the real program, which is why profiling the actual workload (§4) matters more than benchmarking fragments.
+💡 **Earned rule.** Use `timeit` for small, fast snippets (with a large `number`), and divide by `number` for per-call time; for whole programs use a profiler (Section 4) instead. The cost/boundary: microbenchmarks are notoriously misleading out of context — a snippet's speed in isolation rarely reflects its impact in the real program, which is why profiling the actual workload (Section 4) matters more than benchmarking fragments.
 
 </div>
 

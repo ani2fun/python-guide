@@ -218,7 +218,7 @@ import myapp.models.user as user_mod    # the submodule itself, aliased
 **Intuition.**
 *Mechanism.* A package is a directory whose modules are addressed by dotted paths matching the folder structure. `__init__.py` is the package's "module body" — code there runs once when the package (or anything inside it) is first imported, and it can curate what the package exposes.
 
-*Concrete bite.* The most common package error is a *relative* vs *absolute* import mix-up: inside a package, `import user` (expecting a sibling) fails — the runner searches the top-level path, not the current package, so it raises `ModuleNotFoundError`. The fix is an absolute path (`from myapp.models import user`) or an explicit relative import (`from . import user`). (The mechanics of "where Python looks" are §5.)
+*Concrete bite.* The most common package error is a *relative* vs *absolute* import mix-up: inside a package, `import user` (expecting a sibling) fails — the runner searches the top-level path, not the current package, so it raises `ModuleNotFoundError`. The fix is an absolute path (`from myapp.models import user`) or an explicit relative import (`from . import user`). (The mechanics of "where Python looks" are Section 5.)
 
 <div style="border-left:4px solid #195045;background:rgba(25,80,69,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 

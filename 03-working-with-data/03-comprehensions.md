@@ -84,7 +84,7 @@ The `n` lived only inside the comprehension; once it finished, `n` is gone, so `
 
 <div style="border-left:4px solid #195045;background:rgba(25,80,69,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-💡 **Earned rule.** Use a comprehension to build a list by transforming and/or filtering an iterable — it's more concise and usually faster than the equivalent append loop. The boundary: it doesn't leak its variable (good — no accidental shadowing) and it always builds the *whole* list in memory, so for huge or infinite sources reach for a generator (§4) instead.
+💡 **Earned rule.** Use a comprehension to build a list by transforming and/or filtering an iterable — it's more concise and usually faster than the equivalent append loop. The boundary: it doesn't leak its variable (good — no accidental shadowing) and it always builds the *whole* list in memory, so for huge or infinite sources reach for a generator (Section 4) instead.
 
 </div>
 
@@ -169,7 +169,7 @@ print(first_letters)
 **Analysis.** `{w: len(w) for w in words}` builds a dict mapping each word to its length. `{w[0] for w in words}` builds a set of first letters (duplicates would collapse, and order is unspecified — [sets have no order](/synapse/programming-languages/python/working-with-data/dictionaries-and-sets)). The presence of a colon (`k: v`) is what makes it a *dict* comprehension rather than a *set* one.
 
 **Intuition.**
-*Mechanism.* Brackets choose the result type: `[]` → list, `{k: v ...}` → dict (colon present), `{expr ...}` → set (no colon). All four (including the generator in §4) share the identical `for`/`if` machinery; only the collector differs.
+*Mechanism.* Brackets choose the result type: `[]` → list, `{k: v ...}` → dict (colon present), `{expr ...}` → set (no colon). All four (including the generator in Section 4) share the identical `for`/`if` machinery; only the collector differs.
 
 *Concrete bite.* The ambiguity of `{}` catches everyone — empty braces are a **dict**, not a set:
 

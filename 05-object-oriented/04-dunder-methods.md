@@ -271,7 +271,7 @@ print(Vector(1, 2) + Vector(3, 4))
 Vector(4, 6)
 ```
 
-**Analysis.** `Vector(1, 2) + Vector(3, 4)` calls `__add__`, which returns a **new** `Vector(4, 6)` rather than mutating either operand — the right convention for `+`. The `__repr__` from §1 is what makes the printed result readable. But notice `__add__` blindly reads `other.x` and `other.y`, which only works if `other` is also a `Vector`.
+**Analysis.** `Vector(1, 2) + Vector(3, 4)` calls `__add__`, which returns a **new** `Vector(4, 6)` rather than mutating either operand — the right convention for `+`. The `__repr__` from Section 1 is what makes the printed result readable. But notice `__add__` blindly reads `other.x` and `other.y`, which only works if `other` is also a `Vector`.
 
 **Intuition.**
 *Mechanism.* `a + b` first tries `a.__add__(b)`. If that method returns the special sentinel `NotImplemented` (not the same as raising `NotImplementedError`), Python then tries the *reflected* call `b.__radd__(a)`; if both give up, it raises `TypeError`. Our `__add__` doesn't check the type of `other`, so it doesn't reach that polite fallback — it just tries to read attributes that may not exist.

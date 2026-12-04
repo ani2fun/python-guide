@@ -151,7 +151,7 @@ False
 
 <div style="border-left:4px solid #195045;background:rgba(25,80,69,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-💡 **Earned rule.** Store **iterables** (lists, ranges) when you need to loop more than once; treat **iterators** (and generators, §3) as single-use streams. The cost of confusing them is the silent `[]` (or a loop body that never runs) on the second pass — when a second iteration mysteriously does nothing, you're re-using a spent iterator.
+💡 **Earned rule.** Store **iterables** (lists, ranges) when you need to loop more than once; treat **iterators** (and generators, Section 3) as single-use streams. The cost of confusing them is the silent `[]` (or a loop body that never runs) on the second pass — when a second iteration mysteriously does nothing, you're re-using a spent iterator.
 
 </div>
 
@@ -330,7 +330,7 @@ squaring 2
 
 <div style="border-left:4px solid #6d28d9;background:rgba(109,40,217,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-🧪 **Predict, then check.** Write `def evens():` that yields `0, 2, 4, …` forever. Predict what `list(itertools.islice(evens(), 4))` produces, and what `list(evens())` would do (don't run the second). Then build a tracing generator like §5's `squares` and predict the exact interleaving of `"pipeline built"` and the per-item prints for two `next()` calls. The interleaving is the whole point — when you can predict it, you understand laziness.
+🧪 **Predict, then check.** Write `def evens():` that yields `0, 2, 4, …` forever. Predict what `list(itertools.islice(evens(), 4))` produces, and what `list(evens())` would do (don't run the second). Then build a tracing generator like Section 5's `squares` and predict the exact interleaving of `"pipeline built"` and the per-item prints for two `next()` calls. The interleaving is the whole point — when you can predict it, you understand laziness.
 
 </div>
 

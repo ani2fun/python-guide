@@ -4,7 +4,7 @@ Built 2026-12-01 in session 0. Not rendered (the leading `_`).
 
 Each row is marked **covered**, **partial** or **GAP**, with the lesson that carries it
 (`1.3` = `01-first-steps/03-…`). The marks come from each lesson's headings and a keyword probe of
-its text, not from a full read. Each lesson's gaps step (RUNBOOK §3 step 4) reads the lesson whole,
+its text, not from a full read. Each lesson's gaps step (RUNBOOK Section 3 step 4) reads the lesson whole,
 confirms its rows and corrects this file.
 
 A GAP too big for a section becomes a **Part 3 lesson**, written in session 7, after the chapter

@@ -128,7 +128,7 @@ You meant "is `color` red, or is `color` blue?" But Python reads it as `(color =
 
 <div style="border-left:4px solid #195045;background:rgba(25,80,69,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-💡 **Earned rule.** Spell out **both** sides of each `and`/`or`: `color == "red" or color == "blue"` (or, more cleanly, `color in ("red", "blue")` — see §5). The cost of the shortcut is a condition that looks right in English but is always true, and never warns you.
+💡 **Earned rule.** Spell out **both** sides of each `and`/`or`: `color == "red" or color == "blue"` (or, more cleanly, `color in ("red", "blue")` — see Section 5). The cost of the shortcut is a condition that looks right in English but is always true, and never warns you.
 
 </div>
 

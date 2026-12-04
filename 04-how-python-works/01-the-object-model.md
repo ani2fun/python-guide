@@ -86,7 +86,7 @@ You meant to give `user` its own settings and instead mutated the program-wide d
 
 <div style="border-left:4px solid #195045;background:rgba(25,80,69,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-💡 **Earned rule.** Treat `=` as "attach a label," never "make a copy." When you actually need an independent object — anything you'll mutate without disturbing the source — you must copy *deliberately* (`dict(d)`, `list(x)`, `x[:]`, or `copy.deepcopy`; see §5). The cost of forgetting isn't a crash — it's silent shared state, the hardest kind of bug to find.
+💡 **Earned rule.** Treat `=` as "attach a label," never "make a copy." When you actually need an independent object — anything you'll mutate without disturbing the source — you must copy *deliberately* (`dict(d)`, `list(x)`, `x[:]`, or `copy.deepcopy`; see Section 5). The cost of forgetting isn't a crash — it's silent shared state, the hardest kind of bug to find.
 
 </div>
 
@@ -227,7 +227,7 @@ print(x, y)   # y still sees the original 5
 6 5
 ```
 
-`y` is untouched precisely because `x += 1` couldn't modify the shared `5`; it created a separate `6`. (Contrast a list, where `x.append(...)` *does* change the shared object, so an aliased `y` would see it — §4.)
+`y` is untouched precisely because `x += 1` couldn't modify the shared `5`; it created a separate `6`. (Contrast a list, where `x.append(...)` *does* change the shared object, so an aliased `y` would see it — Section 4.)
 
 *Concrete bite.* Immutability is why naïve string-building is a performance trap. Each `+=` on a string can't extend the existing one — it allocates a *new* string and copies everything so far (`pieces` stands for your data):
 
@@ -248,7 +248,7 @@ result = "".join(parts)       # one pass, O(N)
 
 <div style="border-left:4px solid #195045;background:rgba(25,80,69,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-💡 **Earned rule.** Immutable means "value fixed for life; 'editing' makes a new object." So accumulate with a mutable buffer and convert once — `parts = []; parts.append(chunk); "".join(parts)` — turning O(N²) into O(N). And choose *immutable* types when you need a value that's safe to share freely or to use as a dict key / set member (§5, and [Dictionaries & Sets](/synapse/programming-languages/python/working-with-data/dictionaries-and-sets)), since nothing can mutate it out from under you.
+💡 **Earned rule.** Immutable means "value fixed for life; 'editing' makes a new object." So accumulate with a mutable buffer and convert once — `parts = []; parts.append(chunk); "".join(parts)` — turning O(N²) into O(N). And choose *immutable* types when you need a value that's safe to share freely or to use as a dict key / set member (Section 5, and [Dictionaries & Sets](/synapse/programming-languages/python/working-with-data/dictionaries-and-sets)), since nothing can mutate it out from under you.
 
 </div>
 
@@ -256,7 +256,7 @@ result = "".join(parts)       # one pass, O(N)
 
 ## 4. Aliasing — the bug this all prevents
 
-Combine §1 (names don't copy) with §3 (some objects mutate), and you get **aliasing**: two names on one mutable object, where a change through one is visible through the other.
+Combine Section 1 (names don't copy) with Section 3 (some objects mutate), and you get **aliasing**: two names on one mutable object, where a change through one is visible through the other.
 
 ```python run viz=grid:original
 original = [[1, 2], [3, 4]]
@@ -276,7 +276,7 @@ print(assigned)                     # sees the change too
 **Analysis.** `assigned = original` created an alias, not a copy. Mutating the inner list through `original` is visible through `assigned`, because both names point at the one outer list (whose first element is the one inner list).
 
 **Intuition.**
-*Mechanism.* Aliasing isn't a special feature — it's the unavoidable consequence of "names bind objects" (§1) meeting "objects can mutate" (§3). When two names reference one mutable object, there is no "copy" to protect either view; both are windows onto the same memory.
+*Mechanism.* Aliasing isn't a special feature — it's the unavoidable consequence of "names bind objects" (Section 1) meeting "objects can mutate" (Section 3). When two names reference one mutable object, there is no "copy" to protect either view; both are windows onto the same memory.
 
 *Concrete bite.* The sharpest version is the "list times N" matrix, which looks like it builds a grid of independent rows but doesn't:
 
@@ -367,7 +367,7 @@ outer2 -> copy2
 **Intuition.**
 *Mechanism.* A shallow copy duplicates exactly one layer — the outer container — and then *reuses the same references* for everything inside it. So `shallow` is a genuinely new list, but `shallow[0]` and `original[0]` are the *same* inner list object. Deep copy recursively rebuilds every nested object, so nothing is shared at any level.
 
-*Concrete bite.* This is the §4 matrix bug wearing a disguise: people "fix" it with a copy and pick the wrong depth.
+*Concrete bite.* This is the Section 4 matrix bug wearing a disguise: people "fix" it with a copy and pick the wrong depth.
 
 ```python run
 import copy
@@ -423,7 +423,7 @@ after rebind: [1, 2, 'X']
 **Analysis.** Inside `mutate`, the parameter `lst` is a second name for the caller's list; `.append` changes that shared object, so the caller sees it. Inside `rebind`, `lst = ["new"]` makes the *local* name `lst` point at a brand-new list — it does **not** affect what the caller's `data` points to. So after `rebind`, `data` is unchanged (still `[1, 2, 'X']` from the earlier mutate).
 
 **Intuition.**
-*Mechanism.* Calling `f(data)` runs an invisible `lst = data` — the parameter becomes another name for the *same* object (§1), not a copy of it. From there the §3/§4 rules apply across the function boundary: **mutating** reaches through the shared reference to the one object (caller sees it); **rebinding** just repoints the local name (caller does not).
+*Mechanism.* Calling `f(data)` runs an invisible `lst = data` — the parameter becomes another name for the *same* object (Section 1), not a copy of it. From there the Section 3 and Section 4 rules apply across the function boundary: **mutating** reaches through the shared reference to the one object (caller sees it); **rebinding** just repoints the local name (caller does not).
 
 *Concrete bite.* This makes "helper" functions that touch their arguments quietly dangerous:
 
@@ -474,7 +474,7 @@ True
 **Analysis.** There is a single `None` object in the entire interpreter; every `None` you write refers to that one object. So `is None` is both correct and fast (a pointer comparison, no `__eq__` call). The same is true for `True` and `False`.
 
 **Intuition.**
-*Mechanism.* Because there's exactly one `None` object, "is this value missing?" is literally "is this name pointing at *that* object?" — an identity check `is None` answers with a single pointer comparison, no method call involved (§2). It's unambiguous and impossible to override.
+*Mechanism.* Because there's exactly one `None` object, "is this value missing?" is literally "is this name pointing at *that* object?" — an identity check `is None` answers with a single pointer comparison, no method call involved (Section 2). It's unambiguous and impossible to override.
 
 *Concrete bite.* The trap is conflating "is `None`" with "is falsy," usually via `or`. They are not the same, because `0`, `""`, `[]`, and `False` are all falsy but are *legitimate values*, not absence:
 
@@ -540,7 +540,7 @@ Everything above is generated by a handful of core facts:
 
 <div style="border-left:4px solid #6d28d9;background:rgba(109,40,217,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-🧪 **Predict, then check.** Retype the §5 copy example and predict each of the four outputs before running — the moment you can explain why `shallow` sees the change but `deep` doesn't, you own Python's memory model. Next comes [Iterators & Generators](/synapse/programming-languages/python/how-python-works/iterators-and-generators), where the same "object, not a box" lens explains lazy evaluation.
+🧪 **Predict, then check.** Retype the Section 5 copy example and predict each of the four outputs before running — the moment you can explain why `shallow` sees the change but `deep` doesn't, you own Python's memory model. Next comes [Iterators & Generators](/synapse/programming-languages/python/how-python-works/iterators-and-generators), where the same "object, not a box" lens explains lazy evaluation.
 
 </div>
 

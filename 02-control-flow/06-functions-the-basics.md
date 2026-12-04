@@ -132,7 +132,7 @@ TypeError: greet() missing 1 required positional argument: 'name'
 
 <div style="border-left:4px solid #195045;background:rgba(25,80,69,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-💡 **Earned rule.** Pass one argument per required parameter, in order. The cost of a mismatch is an immediate, specific `TypeError` (Python won't guess a missing value) — the message tells you which parameter went unfilled, so it's a fast fix. Defaults (§4) let you make some arguments optional.
+💡 **Earned rule.** Pass one argument per required parameter, in order. The cost of a mismatch is an immediate, specific `TypeError` (Python won't guess a missing value) — the message tells you which parameter went unfilled, so it's a fast fix. Defaults (Section 4) let you make some arguments optional.
 
 </div>
 

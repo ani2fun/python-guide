@@ -147,7 +147,7 @@ Nothing is wrong with the function. The `def` simply had not run yet, so no name
 
 <div style="border-left:4px solid #195045;background:rgba(25,80,69,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-💡 **Earned rule.** Internalize "a function is a value" and the rest of this lesson stops being a feature list and becomes a set of *consequences*: lambdas are nameless function values (§10), closures are functions carrying state (§11), decorators are functions that transform functions (§15), higher-order functions are just functions that take or return them (§9). The immediate practical payoff: when you catch yourself writing a long `if`/`elif` over a fixed set of cases, reach for a dict of functions instead.
+💡 **Earned rule.** Internalize "a function is a value" and the rest of this lesson stops being a feature list and becomes a set of *consequences*: lambdas are nameless function values (Section 10), closures are functions carrying state (Section 11), decorators are functions that transform functions (Section 15), higher-order functions are just functions that take or return them (Section 9). The immediate practical payoff: when you catch yourself writing a long `if`/`elif` over a fixed set of cases, reach for a dict of functions instead.
 
 </div>
 
@@ -297,7 +297,7 @@ The first two calls are the same call written two ways. The third has two boolea
 
 <div style="border-left:4px solid #195045;background:rgba(25,80,69,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-💡 **Earned rule.** Pass positionally only when the meaning is obvious from context and the order is conventional (`point(x, y)`, `replace(old, new)`); switch to keywords the moment a bare value would be cryptic — above all for booleans and option flags, where a transposition costs you nothing at the call site and everything at runtime. Encode "what most callers want" as a default so callers only spell out the unusual. And when you want to *force* that clarity on everyone calling your function, make the parameters keyword-only (§14).
+💡 **Earned rule.** Pass positionally only when the meaning is obvious from context and the order is conventional (`point(x, y)`, `replace(old, new)`); switch to keywords the moment a bare value would be cryptic — above all for booleans and option flags, where a transposition costs you nothing at the call site and everything at runtime. Encode "what most callers want" as a default so callers only spell out the unusual. And when you want to *force* that clarity on everyone calling your function, make the parameters keyword-only (Section 14).
 
 </div>
 
@@ -305,7 +305,7 @@ The first two calls are the same call written two ways. The third has two boolea
 
 ## 4. The mutable default argument trap
 
-This is the single most famous Python footgun, and it is a direct consequence of §1: `def` is a statement that **executes**, and it executes *once*. Anything you write after an `=` in the parameter list is evaluated right there, as part of that one execution. Predict the output before reading it.
+This is the single most famous Python footgun, and it is a direct consequence of Section 1: `def` is a statement that **executes**, and it executes *once*. Anything you write after an `=` in the parameter list is evaluated right there, as part of that one execution. Predict the output before reading it.
 
 ```python run viz=array:bucket
 def add_item(x, bucket=[]):
@@ -377,7 +377,7 @@ print(add_item(2))   # [2]
 
 **Intuition.**
 
-*Mechanism.* Default values are evaluated **once**, when the `def` statement executes, and stored on the function object itself. `bucket=[]` therefore creates exactly one list, at definition time; every call that omits the argument is handed a reference to that one list, so mutations leak from call to call. (This is the mirror image of the lambda late-binding fix in §10. There, freezing a value at definition time is precisely the cure; here, the same freezing is the disease.)
+*Mechanism.* Default values are evaluated **once**, when the `def` statement executes, and stored on the function object itself. `bucket=[]` therefore creates exactly one list, at definition time; every call that omits the argument is handed a reference to that one list, so mutations leak from call to call. (This is the mirror image of the lambda late-binding fix in Section 10. There, freezing a value at definition time is precisely the cure; here, the same freezing is the disease.)
 
 *Concrete bite.* The shared list is not a metaphor — you can read it off the function object and watch one call corrupt it for the next:
 
@@ -452,7 +452,7 @@ print(add3(**opts))   # spread dict into keyword args
 
 **Analysis.** In a *definition*, `*args` gathers leftover positional arguments into a **tuple** and `**kwargs` gathers leftover keyword arguments into a **dict**. At a *call site*, `*` and `**` do the reverse: they **unpack** one container into many separate arguments. Same symbols, opposite directions, and the side of the function you are on is what tells you which is which.
 
-Put the two halves together and you get a wrapper that forwards *any* signature without knowing anything about it — the backbone of every decorator in §15:
+Put the two halves together and you get a wrapper that forwards *any* signature without knowing anything about it — the backbone of every decorator in Section 15:
 
 ```python run
 def trace(fn):
@@ -817,7 +817,7 @@ print(c2())             # a completely independent n
 1
 ```
 
-Every call to `make_counter()` runs the body again and creates a fresh `n`. The `inc` it returns holds a live reference to *that* `n` — a **closure** (§11) — which is why `c1` and `c2` count separately instead of sharing a tally.
+Every call to `make_counter()` runs the body again and creates a fresh `n`. The `inc` it returns holds a live reference to *that* `n` — a **closure** (Section 11) — which is why `c1` and `c2` count separately instead of sharing a tally.
 
 `nonlocal` is the piece that lets `inc` *update* the captured name instead of shadowing it. Drop that one line and `n += 1` becomes an assignment to a brand-new local, whose read half has nothing to read: the same `UnboundLocalError` as `bump`, arriving for the same reason.
 
@@ -887,7 +887,7 @@ UnboundLocalError: cannot access local variable 'items' where it is not associat
 
 ## 8. Docstrings, annotations, introspection
 
-Because a function is an object (§1, and [The Object Model](/synapse/programming-languages/python/how-python-works/the-object-model)), it can carry attributes — and Python fills several of them in for you as it executes the `def`.
+Because a function is an object (Section 1, and [The Object Model](/synapse/programming-languages/python/how-python-works/the-object-model)), it can carry attributes — and Python fills several of them in for you as it executes the `def`.
 
 ```python run
 def area(width: float, height: float = 1.0) -> float:
@@ -908,7 +908,7 @@ Return the area of a rectangle.
 {'width': <class 'float'>, 'height': <class 'float'>, 'return': <class 'float'>}
 ```
 
-**Analysis.** The first string literal in a function body is lifted into `__doc__` — that is the whole mechanism behind docstrings, and why `help()` and every IDE tooltip can find them. Defaults land in `__defaults__` (the same tuple you watched get corrupted in §4). Annotations land in `__annotations__` and are **recorded, never enforced**.
+**Analysis.** The first string literal in a function body is lifted into `__doc__` — that is the whole mechanism behind docstrings, and why `help()` and every IDE tooltip can find them. Defaults land in `__defaults__` (the same tuple you watched get corrupted in Section 4). Annotations land in `__annotations__` and are **recorded, never enforced**.
 
 None of this is read-only, which is the part that surprises people. A function has a `__dict__` like any other object, so you can rewrite its metadata or attach your own:
 
@@ -932,7 +932,7 @@ m²
 {'unit': 'm²'}
 ```
 
-Only `unit` shows up in `__dict__`; `__name__` and `__doc__` have dedicated slots of their own. This writability is not a curiosity — it is exactly the machinery `functools.wraps` uses in §15 to stop decorators from erasing the identity of the functions they wrap.
+Only `unit` shows up in `__dict__`; `__name__` and `__doc__` have dedicated slots of their own. This writability is not a curiosity — it is exactly the machinery `functools.wraps` uses in Section 15 to stop decorators from erasing the identity of the functions they wrap.
 
 **Intuition.**
 
@@ -964,7 +964,7 @@ Two strings went into a function annotated `int, int -> int`, and a string came 
 
 ## 9. First-class and higher-order functions
 
-A **higher-order** function is one that takes a function as an argument, returns a function, or both. Nothing new is required to make this work — it falls straight out of §1. If a function is a value, then of course it can be passed and returned like one.
+A **higher-order** function is one that takes a function as an argument, returns a function, or both. Nothing new is required to make this work — it falls straight out of Section 1. If a function is a value, then of course it can be passed and returned like one.
 
 ```python run
 def apply_twice(fn, x):
@@ -1008,7 +1008,7 @@ print(power_of(4)(2))          # call the returned function straight away
 16
 ```
 
-`power_of` is a function factory. Each call runs the inner `def` again, producing a *new* `raise_it` that remembers its own `exponent` — the closure mechanism §11 takes apart. And `power_of(4)(2)` reads left to right: the first call returns a function, the second pair of parentheses calls it.
+`power_of` is a function factory. Each call runs the inner `def` again, producing a *new* `raise_it` that remembers its own `exponent` — the closure mechanism Section 11 takes apart. And `power_of(4)(2)` reads left to right: the first call returns a function, the second pair of parentheses calls it.
 
 **Intuition.**
 
@@ -1044,7 +1044,7 @@ TypeError: 'int' object is not callable
 
 <div style="border-left:4px solid #195045;background:rgba(25,80,69,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-💡 **Earned rule.** Use higher-order functions to parameterize **behaviour**, not just data. It is the abstraction under `sorted(key=...)`, `map`, `filter`, callbacks, retry helpers, and every decorator in §15. The trigger to reach for it: two functions that are identical except for one inner operation — lift that operation into a parameter and delete the duplicate. The trigger to stop: when the function argument is only ever called with one value at every call site, in which case you have added a layer of indirection and bought nothing.
+💡 **Earned rule.** Use higher-order functions to parameterize **behaviour**, not just data. It is the abstraction under `sorted(key=...)`, `map`, `filter`, callbacks, retry helpers, and every decorator in Section 15. The trigger to reach for it: two functions that are identical except for one inner operation — lift that operation into a parameter and delete the duplicate. The trigger to stop: when the function argument is only ever called with one value at every call site, in which case you have added a layer of indirection and bought nothing.
 
 </div>
 
@@ -1238,7 +1238,7 @@ But that scope is **one frame for the whole comprehension**, not one frame per i
 
 Every fix does the same thing: it makes each function get its *own* variable, filled in at build time.
 
-**1. Default argument** — evaluated at definition time (as §4 showed), so the value is frozen into the lambda's own parameter:
+**1. Default argument** — evaluated at definition time (as Section 4 showed), so the value is frozen into the lambda's own parameter:
 
 ```python run
 funcs = [lambda i=i: i for i in range(3)]
@@ -1320,7 +1320,7 @@ Click "save", get "quit". All three handlers close over the same `name`, and the
 
 <div style="border-left:4px solid #195045;background:rgba(25,80,69,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-💡 **Earned rule.** A function remembers *where to look* (the variable), not *what it found* (the value) — unless you force an early snapshot with a default argument. So whenever you build functions inside a loop that mention the loop variable, capture it with `var=var`; reach for a factory function instead when the callback's signature has to stay clean. This is not a `lambda` quirk and not a loop quirk — `def` behaves identically, and a comprehension's private scope does not help, because it is one frame for the whole comprehension rather than one per iteration. As for lambdas themselves: keep them to short throwaway callables passed to a higher-order function (`key=`, `map`, a callback). The moment one needs a statement, wants a docstring, gets reused, or grows past a line, write a `def` — you gain a real name in tracebacks and lose nothing. Assigning a lambda to a variable (`f = lambda x: ...`) is the one clearly pointless case: that is a `def` with worse debugging. Note this is the *same* definition-time-versus-call-time rule as the mutable-default trap in §4 — there it bites you, here you wield it on purpose.
+💡 **Earned rule.** A function remembers *where to look* (the variable), not *what it found* (the value) — unless you force an early snapshot with a default argument. So whenever you build functions inside a loop that mention the loop variable, capture it with `var=var`; reach for a factory function instead when the callback's signature has to stay clean. This is not a `lambda` quirk and not a loop quirk — `def` behaves identically, and a comprehension's private scope does not help, because it is one frame for the whole comprehension rather than one per iteration. As for lambdas themselves: keep them to short throwaway callables passed to a higher-order function (`key=`, `map`, a callback). The moment one needs a statement, wants a docstring, gets reused, or grows past a line, write a `def` — you gain a real name in tracebacks and lose nothing. Assigning a lambda to a variable (`f = lambda x: ...`) is the one clearly pointless case: that is a `def` with worse debugging. Note this is the *same* definition-time-versus-call-time rule as the mutable-default trap in Section 4 — there it bites you, here you wield it on purpose.
 
 </div>
 ---
@@ -1407,11 +1407,11 @@ show sees: first
 show sees: second
 ```
 
-`show` was created while `msg` was `"first"` and captured nothing of the sort. It captured the box, and reads it fresh on every call — so rebinding `msg` afterwards changes what an already-built function prints. Run the same logic inside a loop and you have the late-binding trap of §10, which is this exact behaviour with the rebinding done by the loop.
+`show` was created while `msg` was `"first"` and captured nothing of the sort. It captured the box, and reads it fresh on every call — so rebinding `msg` afterwards changes what an already-built function prints. Run the same logic inside a loop and you have the late-binding trap of Section 10, which is this exact behaviour with the rebinding done by the loop.
 
 <div style="border-left:4px solid #195045;background:rgba(25,80,69,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-💡 **Earned rule.** A closure is a lightweight stateful object — one function plus private state — and the functional alternative to a small class for configured functions ("multiply by 3"), counters, accumulators, and caches. Use `nonlocal` (§7) when the closure must *update* what it captured. Prefer a real class once the state grows past a couple of variables or more than two or three functions need it, because closure state has no `repr`, cannot be inspected in a debugger without digging into `__closure__`, and cannot be pickled. And remember the captured variable is live, not frozen: if you need a snapshot, take one explicitly with a default argument.
+💡 **Earned rule.** A closure is a lightweight stateful object — one function plus private state — and the functional alternative to a small class for configured functions ("multiply by 3"), counters, accumulators, and caches. Use `nonlocal` (Section 7) when the closure must *update* what it captured. Prefer a real class once the state grows past a couple of variables or more than two or three functions need it, because closure state has no `repr`, cannot be inspected in a debugger without digging into `__closure__`, and cannot be pickled. And remember the captured variable is live, not frozen: if you need a snapshot, take one explicitly with a default argument.
 
 </div>
 
@@ -1419,7 +1419,7 @@ show sees: second
 
 ## 12. `map`, `filter`, `reduce`, and `key=`
 
-These higher-order built-ins apply a function across an iterable — §9's idea, packaged.
+These higher-order built-ins apply a function across an iterable — Section 9's idea, packaged.
 
 ```python run viz=array:squares
 from functools import reduce
@@ -1460,7 +1460,7 @@ map
 []
 ```
 
-`map` and `filter` return **lazy iterators** that compute nothing until something pulls on them, and that can be pulled only once. The second `list()` gets an empty list — not an error, just silently nothing, which is how this usually reaches production. If you need the results more than once, materialise them with `list()` immediately. (This is the same laziness that makes generators worth having in §16; here it is mostly a hazard.)
+`map` and `filter` return **lazy iterators** that compute nothing until something pulls on them, and that can be pulled only once. The second `list()` gets an empty list — not an error, just silently nothing, which is how this usually reaches production. If you need the results more than once, materialise them with `list()` immediately. (This is the same laziness that makes generators worth having in Section 16; here it is mostly a hazard.)
 
 ### `key=` in `sorted`, `min`, `max`
 
@@ -1605,7 +1605,7 @@ Two implementations of the same mathematics. The loop computes a 19,053-bit answ
 
 ## 14. Keyword-only and positional-only parameters
 
-§3 showed that callers *may* use keywords. Two markers in a signature let the author decide that they **must** — or must not. This is how you make a function hard to misuse instead of merely hoping.
+Section 3 showed that callers *may* use keywords. Two markers in a signature let the author decide that they **must** — or must not. This is how you make a function hard to misuse instead of merely hoping.
 
 ```python run
 def connect(host, *, timeout):     # everything after * is keyword-ONLY
@@ -1713,7 +1713,7 @@ Traceback (most recent call last):
 TypeError: split_file() takes 1 positional argument but 2 were given
 ```
 
-Compare this with §3, where transposing two positional booleans produced a wrong answer and no error at all. Here the same class of mistake cannot even be expressed: `split_file("data.csv", True)` fails loudly at the call, on the line that is actually wrong. That is the whole argument for the marker — it converts a silent data bug into a `TypeError`. It is also why you can't write `sorted(xs, True)`.
+Compare this with Section 3, where transposing two positional booleans produced a wrong answer and no error at all. Here the same class of mistake cannot even be expressed: `split_file("data.csv", True)` fails loudly at the call, on the line that is actually wrong. That is the whole argument for the marker — it converts a silent data bug into a `TypeError`. It is also why you can't write `sorted(xs, True)`.
 
 <div style="border-left:4px solid #195045;background:rgba(25,80,69,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
@@ -1725,7 +1725,7 @@ Compare this with §3, where transposing two positional booleans produced a wron
 
 ## 15. Decorators
 
-A decorator is a higher-order function (§9) that **takes a function and returns a replacement**, usually one that wraps the original in extra behaviour. The `@` is pure syntax:
+A decorator is a higher-order function (Section 9) that **takes a function and returns a replacement**, usually one that wraps the original in extra behaviour. The `@` is pure syntax:
 
 ```python run
 def logged(fn):
@@ -1784,7 +1784,7 @@ add
 Add two numbers.
 ```
 
-The `*args, **kwargs` forwarding from §5 is what makes this work on *any* function, and `functools.wraps` is what keeps the replacement from looking like a stranger.
+The `*args, **kwargs` forwarding from Section 5 is what makes this work on *any* function, and `functools.wraps` is what keeps the replacement from looking like a stranger.
 
 ### Decorator that takes arguments
 
@@ -1860,7 +1860,7 @@ They **apply** bottom-up — `job = outer(inner(job))` — so the one nearest th
 
 **Intuition.**
 
-*Mechanism.* `@deco` is syntax for `fn = deco(fn)`, evaluated once at definition time. The decorator receives the original function object and returns whatever should now own the name — typically a closure (§11) that has captured `fn` and calls it via `*args, **kwargs`. Nothing is special-cased: the reason a decorator can add timing, caching or logging to any function is just that it is a function taking a function and returning a function.
+*Mechanism.* `@deco` is syntax for `fn = deco(fn)`, evaluated once at definition time. The decorator receives the original function object and returns whatever should now own the name — typically a closure (Section 11) that has captured `fn` and calls it via `*args, **kwargs`. Nothing is special-cased: the reason a decorator can add timing, caching or logging to any function is just that it is a function taking a function and returning a function.
 
 *Concrete bite.* Skip `functools.wraps` and the replacement quietly keeps its own identity:
 
@@ -2082,7 +2082,7 @@ print(scaled(11))            # but a fresh input sees the new rate
 110
 ```
 
-Look at the last two lines together. With `RATE` at 10, `scaled(10)` returns 20 and `scaled(11)` returns 110 — the function is now answering from two different versions of the world at once, and it will keep doing so until the process restarts. No error is raised, and the older the cache entry the more plausible its stale value looks. `lru_cache` is safe exactly to the degree the function it decorates is pure, which is what §18 is about.
+Look at the last two lines together. With `RATE` at 10, `scaled(10)` returns 20 and `scaled(11)` returns 110 — the function is now answering from two different versions of the world at once, and it will keep doing so until the process restarts. No error is raised, and the older the cache entry the more plausible its stale value looks. `lru_cache` is safe exactly to the degree the function it decorates is pure, which is what Section 18 is about.
 
 <div style="border-left:4px solid #195045;background:rgba(25,80,69,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
@@ -2165,7 +2165,7 @@ Twice-called, twice the same result, and `cart` still holds the numbers you put 
 
 <div style="border-left:4px solid #195045;background:rgba(25,80,69,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-💡 **Earned rule.** Purity buys predictability: a pure function can be tested with nothing but a table of inputs and expected outputs, cached (`lru_cache` in §17 is only correct on pure functions), reordered, and run in parallel — all without reading its body. You cannot make everything pure, because a program that changes nothing is a program that does nothing. The workable discipline is to push side effects to the **edges** — read input, write output, and talk to the database at the boundary — and keep the logic in between pure. When you hit a bug that "only happens sometimes" or "goes away when I rerun it", suspect shared mutable state before you suspect anything else.
+💡 **Earned rule.** Purity buys predictability: a pure function can be tested with nothing but a table of inputs and expected outputs, cached (`lru_cache` in Section 17 is only correct on pure functions), reordered, and run in parallel — all without reading its body. You cannot make everything pure, because a program that changes nothing is a program that does nothing. The workable discipline is to push side effects to the **edges** — read input, write output, and talk to the database at the boundary — and keep the logic in between pure. When you hit a bug that "only happens sometimes" or "goes away when I rerun it", suspect shared mutable state before you suspect anything else.
 
 </div>
 
@@ -2180,7 +2180,7 @@ The whole lesson compressed into the ideas that generate the rest:
 | A function **is a value** (first-class object) | Pass them, return them, store them → higher-order functions, lambdas, decorators, closures |
 | `def` is a **statement that executes** | Nothing exists before its line runs; defaults are computed there, once |
 | **Body** runs at **call** time; captures *variables*, not values | Late-binding trap; closures see the latest value of free variables |
-| **Default arguments** evaluated **once** at definition time | Mutable-default trap (§4) *and* the `i=i` lambda fix (§10) — one rule, both directions |
+| **Default arguments** evaluated **once** at definition time | Mutable-default trap (Section 4) *and* the `i=i` lambda fix (Section 10) — one rule, both directions |
 | `return a, b` builds **one tuple** | "Multiple returns" and unpacking are ordinary tuple mechanics |
 | `*`/`**` **gather** in a definition, **scatter** at a call | Transparent argument forwarding in wrappers and decorators |
 | Reads search **LEGB**; assignment defaults to **local** | Decided at compile time — `global`/`nonlocal` are the explicit opt-outs |
@@ -2194,19 +2194,19 @@ The whole lesson compressed into the ideas that generate the rest:
 
 <div style="border-left:4px solid #da5233;background:rgba(218,82,51,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-- **Mutable default argument** (`def f(x, acc=[])`) → use the `None` sentinel (§4).
-- **Lambda/closure in a loop** all returning the last value → capture with `var=var` (§10).
-- **Passing `fn()` where `fn` was wanted** → `'int' object is not callable`, thrown one level down (§9).
-- **`*` on a dict at a call site** → spreads the *keys*, often with no error at all (§5).
-- **`key=` given a two-argument lambda** (the Java reflex) → `key` receives *one* element (§12).
+- **Mutable default argument** (`def f(x, acc=[])`) → use the `None` sentinel (Section 4).
+- **Lambda/closure in a loop** all returning the last value → capture with `var=var` (Section 10).
+- **Passing `fn()` where `fn` was wanted** → `'int' object is not callable`, thrown one level down (Section 9).
+- **`*` on a dict at a call site** → spreads the *keys*, often with no error at all (Section 5).
+- **`key=` given a two-argument lambda** (the Java reflex) → `key` receives *one* element (Section 12).
 - **Lambda body ending at a comma in a call** → parenthesize tuples: `key=lambda p: (p[1], p[0])`.
-- **`nonlocal`/`global` forgotten when rebinding an outer name** → `UnboundLocalError`, on the first line of the function (§7).
-- **Rebinding where you meant to mutate** (`items = items + [x]` vs `items.append(x)`) → same error, but only inside a function (§7).
-- **Forgetting `functools.wraps` in a decorator** → the wrapped function loses its `__name__` and `__doc__` (§15).
-- **Re-reading an exhausted `map`/`filter`/generator** → silently empty, not an error (§12, §16).
-- **`lru_cache` on an impure function** → stale answers forever, no warning (§17).
-- **Deep recursion** (Python has no tail-call optimization) → `RecursionError` even when the logic is correct (§13).
-- **Printing instead of returning** a value you need to compute with → `TypeError` on `None`, one line later (§2).
+- **`nonlocal`/`global` forgotten when rebinding an outer name** → `UnboundLocalError`, on the first line of the function (Section 7).
+- **Rebinding where you meant to mutate** (`items = items + [x]` vs `items.append(x)`) → same error, but only inside a function (Section 7).
+- **Forgetting `functools.wraps` in a decorator** → the wrapped function loses its `__name__` and `__doc__` (Section 15).
+- **Re-reading an exhausted `map`/`filter`/generator** → silently empty, not an error (Section 12, Section 16).
+- **`lru_cache` on an impure function** → stale answers forever, no warning (Section 17).
+- **Deep recursion** (Python has no tail-call optimization) → `RecursionError` even when the logic is correct (Section 13).
+- **Printing instead of returning** a value you need to compute with → `TypeError` on `None`, one line later (Section 2).
 
 </div>
 
@@ -2214,7 +2214,7 @@ The whole lesson compressed into the ideas that generate the rest:
 
 <div style="border-left:4px solid #6d28d9;background:rgba(109,40,217,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-🧪 **Predict, then check.** Retype the two famous traps — the mutable default (§4) and the lambda late-binding loop (§10) — from memory, and predict each output before you run it. When you can explain why *both* come down to a single rule — defaults and closures are decided at definition time, while bodies run at call time — you have understood the deepest thing this lesson teaches, and you are ready for [Errors & Exceptions](/synapse/programming-languages/python/how-python-works/errors-and-exceptions).
+🧪 **Predict, then check.** Retype the two famous traps — the mutable default (Section 4) and the lambda late-binding loop (Section 10) — from memory, and predict each output before you run it. When you can explain why *both* come down to a single rule — defaults and closures are decided at definition time, while bodies run at call time — you have understood the deepest thing this lesson teaches, and you are ready for [Errors & Exceptions](/synapse/programming-languages/python/how-python-works/errors-and-exceptions).
 
 </div>
 

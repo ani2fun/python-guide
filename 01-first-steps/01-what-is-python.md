@@ -46,7 +46,7 @@ You do not need anything installed. Every code block with a ▶ Run button execu
 
 ## 1. A program is a list of instructions
 
-Before any syntax: a **program** is just a list of **instructions** (also called **statements**) that a computer carries out one at a time. You write them down; the computer does them in the order you wrote them. Here is a complete, one-instruction Python program. It uses `print`, the instruction for "show this on the screen" — we'll look at it properly in §4; for now just run it.
+Before any syntax: a **program** is just a list of **instructions** (also called **statements**) that a computer carries out one at a time. You write them down; the computer does them in the order you wrote them. Here is a complete, one-instruction Python program. It uses `print`, the instruction for "show this on the screen" — we'll look at it properly in Section 4; for now just run it.
 
 ```python run
 print("Hello, world!")
@@ -296,7 +296,7 @@ code runs
 
 <div style="border-left:4px solid #6d28d9;background:rgba(109,40,217,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-🧪 **Predict, then check.** Look at the §1 four-line program with the typo on line 3 again. Before re-running it, write down exactly which lines will print and which won't, and why. Then change the broken line 3 to `print("line 3 runs")` and predict the new output before clicking Run. If your prediction matches, you've internalised the single most important rule in this book: **Python does exactly what each line says, in order.**
+🧪 **Predict, then check.** Look at the Section 1 four-line program with the typo on line 3 again. Before re-running it, write down exactly which lines will print and which won't, and why. Then change the broken line 3 to `print("line 3 runs")` and predict the new output before clicking Run. If your prediction matches, you've internalised the single most important rule in this book: **Python does exactly what each line says, in order.**
 
 </div>
 

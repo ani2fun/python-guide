@@ -104,7 +104,7 @@ stateDiagram-v2
 
 <div style="border-left:4px solid #195045;background:rgba(25,80,69,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-💡 **Earned rule.** `create_task` when you want work progressing *while you do something else*; plain `await` when you need the result before the next line. But every task you create, something must eventually await (or explicitly cancel) — keep the reference. The cost of tasks is precisely that ownership obligation, and §2 is the tool that automates it.
+💡 **Earned rule.** `create_task` when you want work progressing *while you do something else*; plain `await` when you need the result before the next line. But every task you create, something must eventually await (or explicitly cancel) — keep the reference. The cost of tasks is precisely that ownership obligation, and Section 2 is the tool that automates it.
 
 </div>
 
@@ -160,7 +160,7 @@ caught: ['boom']
 
 <div style="border-left:4px solid #195045;background:rgba(25,80,69,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-💡 **Earned rule.** Default to `TaskGroup` for any set of related concurrent tasks: nothing leaks, failure is all-or-nothing, and errors arrive structured. The cost is the discipline it enforces — `except*` at the boundary, `CancelledError` always re-raised, no fire-and-forget — which is exactly the discipline §1's bite showed you need anyway.
+💡 **Earned rule.** Default to `TaskGroup` for any set of related concurrent tasks: nothing leaks, failure is all-or-nothing, and errors arrive structured. The cost is the discipline it enforces — `except*` at the boundary, `CancelledError` always re-raised, no fire-and-forget — which is exactly the discipline Section 1's bite showed you need anyway.
 
 </div>
 
@@ -223,7 +223,7 @@ asyncio.run(main())
 [1, ValueError('boom'), 3]
 ```
 
-**Mode 3 — `TaskGroup`** (§2): first failure cancels the siblings and everything ends before the scope exits. Three different contracts for the same three coroutines.
+**Mode 3 — `TaskGroup`** (Section 2): first failure cancels the siblings and everything ends before the scope exits. Three different contracts for the same three coroutines.
 
 **Analysis.** Mode 1 is the trap: the `except` block ran while `survivor` was still going — after your error handling, orphaned work is still mutating state, still holding connections. Mode 2 never cancels *and* never raises: results and failures come back mixed, positionally aligned with the inputs (`[1, ValueError('boom'), 3]`), which is right when partial success is acceptable — a fan-out where 98 of 100 fetches succeeding is a good outcome. Mode 3 is all-or-nothing. The choice is a *semantic* decision about your program, not a style preference.
 
@@ -270,7 +270,7 @@ slow_fetch: cleanup ran (finally)
 caught TimeoutError after 0.1s
 ```
 
-**Analysis.** Read the order: the *cleanup printed first*. At 0.1s the timeout cancelled `slow_fetch` — its `await asyncio.sleep(1)` raised `CancelledError` right there in the frame, the `finally` ran (this is where you'd close a connection or release a resource), the cancellation propagated out, and the timeout block converted it to `TimeoutError` for the caller. Cancellation isn't a force-kill; it's an exception delivered *at the await*, giving the coroutine one structured chance to clean up on its way out — the same protocol §2's `victim` followed.
+**Analysis.** Read the order: the *cleanup printed first*. At 0.1s the timeout cancelled `slow_fetch` — its `await asyncio.sleep(1)` raised `CancelledError` right there in the frame, the `finally` ran (this is where you'd close a connection or release a resource), the cancellation propagated out, and the timeout block converted it to `TimeoutError` for the caller. Cancellation isn't a force-kill; it's an exception delivered *at the await*, giving the coroutine one structured chance to clean up on its way out — the same protocol Section 2's `victim` followed.
 
 **Intuition.**
 *Mechanism.* `task.cancel()` — whether called by you, a `TaskGroup`, or a timeout — arranges for the task's current (or next) `await` to raise `CancelledError` inside it. Between awaits, code is uninterruptible as always; cancellation lands only at suspension points. `asyncio.timeout` is a context manager that starts a timer and cancels whatever is inside when it fires; `asyncio.wait_for(coro, s)` is the older one-shot form of the same thing.
@@ -371,7 +371,7 @@ c2 processed d
 pipeline drained
 ```
 
-**Analysis.** One producer, two consumers, connected by a bounded `asyncio.Queue`: `put` on a full queue and `get` on an empty one are *awaits* — suspension points where the loop runs someone else — instead of thread blocks. The sentinel hand-off shuts both consumers down cleanly, the `TaskGroup` guarantees `pipeline drained` prints only after every task is truly finished, and if any stage raised, the group would cancel the rest instead of leaving a producer feeding dead consumers. Put this next to the threaded version: the *architecture* is identical, which is the real lesson — producers, consumers, bounded queues, and sentinels are concurrency design; threads vs async is an execution detail chosen by workload (§8 of the threads chapter).
+**Analysis.** One producer, two consumers, connected by a bounded `asyncio.Queue`: `put` on a full queue and `get` on an empty one are *awaits* — suspension points where the loop runs someone else — instead of thread blocks. The sentinel hand-off shuts both consumers down cleanly, the `TaskGroup` guarantees `pipeline drained` prints only after every task is truly finished, and if any stage raised, the group would cancel the rest instead of leaving a producer feeding dead consumers. Put this next to the threaded version: the *architecture* is identical, which is the real lesson — producers, consumers, bounded queues, and sentinels are concurrency design; threads vs async is an execution detail chosen by workload (Section 8 of the threads chapter).
 
 **Intuition.**
 *Mechanism.* `asyncio.Queue` is the loop-native version of `queue.Queue`: same discipline, but waiting is parking a frame, not blocking a thread — so a thousand idle consumers cost a thousand parked frames, not a thousand stacks. Since only one coroutine runs at a time, the queue needs no lock at all internally beyond the loop's own single-threadedness.
@@ -417,7 +417,7 @@ pipeline drained
 
 <div style="border-left:4px solid #6d28d9;background:rgba(109,40,217,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-🧪 **Predict, then check.** Predict §1's three printed lines if you delete the `await asyncio.sleep(0.2)` — when does the task actually run, and what does `await task` do? Then predict §3 Mode 2's list if *all three* coroutines raise. Next, §4: predict the output order if `slow_fetch` had no `try/finally` at all. Finally, predict what §6 prints if the producer forgets `await q.put(DONE)` — which awaits deadlock, and would the `TaskGroup` exit? Each answer is one of this chapter's rules applied once.
+🧪 **Predict, then check.** Predict Section 1's three printed lines if you delete the `await asyncio.sleep(0.2)` — when does the task actually run, and what does `await task` do? Then predict Section 3 Mode 2's list if *all three* coroutines raise. Next, Section 4: predict the output order if `slow_fetch` had no `try/finally` at all. Finally, predict what Section 6 prints if the producer forgets `await q.put(DONE)` — which awaits deadlock, and would the `TaskGroup` exit? Each answer is one of this chapter's rules applied once.
 
 </div>
 

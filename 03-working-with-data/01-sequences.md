@@ -556,7 +556,7 @@ Swapping `seen` to a `set` makes each `in` O(1), collapsing the whole loop to O(
 
 <div style="border-left:4px solid #6d28d9;background:rgba(109,40,217,0.08);padding:0.6rem 1rem;border-radius:0 0.5rem 0.5rem 0;margin:1.25rem 0">
 
-🧪 **Predict, then check.** Retype the slicing examples (§3) and predict each output, including `seq[:] is seq`. When you can explain why a full slice is a copy but a plain assignment (`b = a`) is an alias, you've connected slicing to [the object model](/synapse/programming-languages/python/how-python-works/the-object-model) — the subject waiting in Tier 3.
+🧪 **Predict, then check.** Retype the slicing examples (Section 3) and predict each output, including `seq[:] is seq`. When you can explain why a full slice is a copy but a plain assignment (`b = a`) is an alias, you've connected slicing to [the object model](/synapse/programming-languages/python/how-python-works/the-object-model) — the subject waiting in Tier 3.
 
 </div>
 
